@@ -1,0 +1,11 @@
+.DS_Store
+.idea/
+__pycache__/
+*.pyc
+xiaohongshu-note-studio/
+media-video-studio/skills/video-editor/
+personal-p9/
+_archived/
+.backup/
+.obsidian/
+.venv*/
