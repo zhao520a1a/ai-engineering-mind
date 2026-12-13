@@ -1,0 +1,25 @@
+examples:
+  - id: create-teaching-card
+    title: {zh: 制作教学卡, en: Create a teaching card}
+    description: {zh: 沿用同版已核验资料制作单页教学PNG, en: Create a teaching PNG using verified same-edition material}
+    prompt:
+      zh: 为《{{桌游名称}}》制作一张3:4教学卡，优先复用已核验规则与素材，先看成品，不写表。
+      en: Create one 3:4 teaching card for {{boardgame}} using verified material when available. Show it first without saving it to the catalog.
+  - id: archive-teaching-card
+    title: {zh: 教学卡写入素材库, en: Archive a teaching card}
+    description: {zh: 只归档已确认PNG，不重新制作, en: Archive the approved PNG without recreating it}
+    prompt:
+      zh: 将刚确认的《{{桌游名称}}》教学PNG写入素材库的教学页列，保留已有附件，回下载核验，不上传HTML。
+      en: Save the approved teaching PNG for {{boardgame}} in the catalog teaching-page field, preserve existing attachments and verify the download. Do not upload HTML.
+  - id: short-humor
+    title: {zh: 5版机制幽默短梗, en: Five short mechanism-based jokes}
+    description: {zh: 每条≤30字，默认不查表、不写表、不生图, en: Five jokes within 30 characters each; no catalog access or image generation by default}
+    prompt:
+      zh: 根据《{{桌游名称}}》的已核验玩法，只给5版机制或梗点不同的幽默短梗，每条≤30字。冷笑话、谐音梗、歇后语、谜语、冷幽默任选，不硬套五类；缺必要素材才查证，不写表、不生图。
+      en: Using verified rules of {{boardgame}}, give only five mechanism-based jokes with distinct mechanics or punchlines, each within 30 characters. Freely use puns, riddles or dry humor without forcing one of each type. Retrieve material only if essential facts are missing; do not modify the catalog or generate images.
+  - id: archive-approved-body
+    title: {zh: 归档已确认正文, en: Archive approved post text}
+    description: {zh: 原样保存正文与真实性标注, en: Preserve approved text and its authenticity notes}
+    prompt:
+      zh: 将已确认的《{{桌游名称}}》帖子正文原样写入素材库正文列，不改标题、简介或图片。
+      en: Save the approved {{boardgame}} post text verbatim to its body field without changing the title, introduction or images.
