@@ -1,0 +1,1739 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>钟表匠与水车工坊 · 一则寓言</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+SC:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+
+  :root {
+    --paper: #f6efe1;
+    --paper-deep: #ede2c8;
+    --ink: #2a241c;
+    --ink-soft: #5a4f3f;
+    --gold: #a07a2c;
+    --gold-light: #c9a64a;
+    --gold-pale: #ecdfb6;
+    --rust: #8a3d22;
+    --moss: #4a6b3a;
+    --teal: #2f5d6b;
+    --night: #16213e;
+    --night-deep: #0a1428;
+    --quote-border: #c9a64a;
+    --shadow-soft: 0 4px 32px rgba(80, 56, 16, 0.08);
+    --shadow-card: 0 8px 40px rgba(80, 56, 16, 0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Serif SC', 'Songti SC', 'Cormorant Garamond', serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.95;
+    font-size: 17px;
+    background-image:
+      radial-gradient(at 20% 10%, rgba(201, 166, 74, 0.06) 0%, transparent 50%),
+      radial-gradient(at 80% 90%, rgba(138, 61, 34, 0.05) 0%, transparent 50%),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.6 0 0 0 0 0.5 0 0 0 0 0.3 0 0 0 0.08 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+
+  /* ============ HERO ============ */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background:
+      radial-gradient(ellipse at center 30%, rgba(201,166,74,0.18) 0%, transparent 60%),
+      linear-gradient(180deg, #1a1a2e 0%, #2d2a3e 35%, #3d3328 70%, #4a3520 100%);
+    overflow: hidden;
+    color: #f0e6d2;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n2'><feTurbulence baseFrequency='0.6' numOctaves='3'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.05 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n2)'/></svg>");
+    pointer-events: none;
+  }
+
+  .hero-clockwork {
+    width: min(420px, 70vw);
+    height: min(420px, 70vw);
+    position: relative;
+    margin-bottom: 2.5rem;
+    z-index: 1;
+  }
+
+  .hero-clockwork svg { width: 100%; height: 100%; display: block; }
+
+  .gear-large { animation: spin 28s linear infinite; transform-origin: center; transform-box: fill-box; }
+  .gear-mid { animation: spin-rev 16s linear infinite; transform-origin: center; transform-box: fill-box; }
+  .gear-small { animation: spin 8s linear infinite; transform-origin: center; transform-box: fill-box; }
+  .pendulum { animation: swing 2.6s ease-in-out infinite; transform-origin: 50% 8%; transform-box: fill-box; }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes spin-rev { to { transform: rotate(-360deg); } }
+  @keyframes swing {
+    0%, 100% { transform: rotate(-12deg); }
+    50% { transform: rotate(12deg); }
+  }
+
+  .hero-content { position: relative; z-index: 1; padding: 0 2rem; }
+
+  .hero-eyebrow {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--gold-light);
+    letter-spacing: 0.4em;
+    margin-bottom: 1.5rem;
+    opacity: 0.85;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.6rem, 6.5vw, 5rem);
+    font-weight: 600;
+    color: #f4ead2;
+    letter-spacing: 0.12em;
+    margin-bottom: 1.5rem;
+    text-shadow: 0 4px 40px rgba(0,0,0,0.4);
+    line-height: 1.2;
+  }
+
+  .hero-divider {
+    width: 80px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+    margin: 0 auto 1.5rem;
+  }
+
+  .hero .subtitle {
+    font-size: clamp(0.95rem, 2vw, 1.2rem);
+    color: rgba(244, 234, 210, 0.7);
+    font-family: 'Noto Sans SC', sans-serif;
+    font-weight: 300;
+    letter-spacing: 0.25em;
+  }
+
+  .hero .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(244,234,210,0.5);
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.3em;
+    animation: pulse 2.5s ease-in-out infinite;
+  }
+  .scroll-hint::after { content: '↓'; display: block; font-size: 1.3rem; margin-top: 0.4rem; }
+
+  @keyframes pulse { 0%,100% { opacity: 0.4; } 50% { opacity: 0.9; } }
+
+  /* ============ CONTAINER ============ */
+  .container { max-width: 760px; margin: 0 auto; padding: 0 1.5rem; }
+
+  /* ============ CHAPTER ============ */
+  .chapter { padding: 5.5rem 0 3rem; position: relative; }
+
+  .chapter-header { text-align: center; margin-bottom: 3rem; }
+
+  .chapter-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    letter-spacing: 0.35em;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+    text-transform: uppercase;
+  }
+
+  .chapter-title {
+    font-size: clamp(1.7rem, 4.5vw, 2.4rem);
+    font-weight: 600;
+    color: var(--ink);
+    position: relative;
+    display: inline-block;
+    letter-spacing: 0.1em;
+  }
+
+  .chapter-title::before, .chapter-title::after {
+    content: '❦';
+    color: var(--gold-light);
+    font-size: 0.7em;
+    margin: 0 1rem;
+    vertical-align: 0.15em;
+    opacity: 0.6;
+  }
+
+  /* Drop cap on first paragraph of each chapter */
+  .chapter > .container > p.lead::first-letter {
+    font-family: 'Cormorant Garamond', 'Noto Serif SC', serif;
+    font-size: 3.6em;
+    font-weight: 600;
+    float: left;
+    line-height: 0.9;
+    margin: 0.1em 0.15em 0 0;
+    color: var(--gold);
+    text-shadow: 1px 1px 0 rgba(255,255,255,0.5);
+  }
+
+  .chapter p { margin-bottom: 1.4rem; text-align: justify; text-justify: inter-ideograph; }
+
+  .chapter strong { color: var(--rust); font-weight: 600; }
+
+  /* ============ ILLUSTRATION CARD ============ */
+  .illustration {
+    margin: 2.8rem auto;
+    padding: 1.8rem 1.5rem 1.5rem;
+    border-radius: 6px;
+    text-align: center;
+    max-width: 560px;
+    position: relative;
+    background: linear-gradient(180deg, #fdf8ea 0%, #f5ebd0 100%);
+    box-shadow: var(--shadow-soft);
+    border: 1px solid rgba(160, 122, 44, 0.18);
+  }
+
+  /* corner ornaments */
+  .illustration::before, .illustration::after,
+  .illustration > .corner-tr, .illustration > .corner-br {
+    content: '';
+    position: absolute;
+    width: 18px; height: 18px;
+    border: 1.5px solid var(--gold-light);
+    opacity: 0.5;
+  }
+  .illustration::before { top: 8px; left: 8px; border-right: 0; border-bottom: 0; }
+  .illustration::after { top: 8px; right: 8px; border-left: 0; border-bottom: 0; }
+  .illustration > .corner-tr { bottom: 8px; left: 8px; border-right: 0; border-top: 0; }
+  .illustration > .corner-br { bottom: 8px; right: 8px; border-left: 0; border-top: 0; }
+
+  .illust-scene {
+    width: 100%;
+    max-width: 460px;
+    margin: 0 auto;
+    display: block;
+  }
+  .illust-scene svg { width: 100%; height: auto; display: block; }
+
+  .illust-caption {
+    margin-top: 1.2rem;
+    font-family: 'Cormorant Garamond', 'Noto Serif SC', serif;
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+    font-style: italic;
+    letter-spacing: 0.05em;
+  }
+  .illust-caption::before, .illust-caption::after { content: '·'; margin: 0 0.6rem; color: var(--gold-light); }
+
+  /* ============ QUOTES & DIALOGUE ============ */
+  .chapter blockquote {
+    margin: 2.2rem 0;
+    padding: 1.4rem 1.8rem;
+    border-left: 3px solid var(--gold-light);
+    background: linear-gradient(90deg, rgba(236, 223, 182, 0.45) 0%, transparent 100%);
+    border-radius: 0 8px 8px 0;
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 1rem;
+    position: relative;
+  }
+  .chapter blockquote::before {
+    content: '"';
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    color: var(--gold-light);
+    position: absolute;
+    top: -0.5rem; left: 0.4rem;
+    opacity: 0.5;
+  }
+
+  .dialogue-box {
+    margin: 1.8rem auto;
+    max-width: 460px;
+    padding: 1.2rem 1.5rem;
+    background: rgba(253, 248, 234, 0.7);
+    border: 1px dashed rgba(160, 122, 44, 0.35);
+    border-radius: 6px;
+    font-family: 'Noto Sans SC', sans-serif;
+  }
+  .dialogue-box p {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin-bottom: 0.5rem;
+    color: var(--ink-soft);
+    text-align: left;
+  }
+  .dialogue-box p::before {
+    content: '〝';
+    color: var(--gold);
+    margin-right: 0.3em;
+  }
+  .dialogue-box p::after {
+    content: '〞';
+    color: var(--gold);
+    margin-left: 0.3em;
+  }
+
+  /* ============ WORKSHOP DIAGRAM ============ */
+  .workshop-diagram {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.7rem;
+    margin: 1.8rem auto 0.8rem;
+    max-width: 440px;
+  }
+  .workshop-room {
+    background: rgba(255,255,255,0.7);
+    border: 1.5px solid rgba(160, 122, 44, 0.3);
+    border-radius: 8px;
+    padding: 0.9rem 0.5rem;
+    text-align: center;
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .workshop-room:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(160,122,44,0.18); }
+  .workshop-room svg { width: 36px; height: 36px; display: block; margin: 0 auto 0.4rem; }
+  .workshop-room .room-label {
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 0.78rem;
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .workshop-room.highlight {
+    background: linear-gradient(135deg, #f7e9b4 0%, #ecd690 100%);
+    border-color: var(--gold);
+    box-shadow: 0 4px 12px rgba(160,122,44,0.2);
+  }
+  .workshop-arrow {
+    grid-column: 1 / -1;
+    text-align: center;
+    font-size: 1rem;
+    color: var(--gold);
+    letter-spacing: 0.4em;
+    margin: 0.3rem 0;
+  }
+
+  /* ============ DIVIDER ============ */
+  .divider {
+    text-align: center;
+    padding: 2.5rem 0;
+    font-size: 1.2rem;
+    color: var(--gold-light);
+    letter-spacing: 1.2em;
+    opacity: 0.6;
+  }
+
+  /* ============ REVEAL SECTION ============ */
+  .reveal {
+    background: linear-gradient(165deg, var(--night-deep) 0%, var(--night) 50%, #1f2a4a 100%);
+    color: #e8e8e8;
+    padding: 6rem 0 5rem;
+    margin-top: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .reveal::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 50% 20%, rgba(201,166,74,0.15) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .reveal-eyebrow {
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1rem;
+    letter-spacing: 0.4em;
+    color: var(--gold-light);
+    margin-bottom: 1rem;
+  }
+
+  .reveal h2 {
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
+    text-align: center;
+    margin-bottom: 1rem;
+    color: #f0e6d2;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+  }
+
+  .reveal .reveal-intro {
+    text-align: center;
+    font-size: 1.05rem;
+    margin: 1.5rem auto 3rem;
+    max-width: 600px;
+    color: #b8b8c8;
+    font-family: 'Noto Sans SC', sans-serif;
+    line-height: 1.8;
+  }
+
+  .concept-block { text-align: center; margin: 3rem 0 2rem; }
+  .concept-block .concept-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 600;
+    color: #ffffff;
+    letter-spacing: 0.08em;
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 4px 30px rgba(201,166,74,0.2);
+  }
+  .concept-block .concept-desc {
+    font-family: 'Noto Sans SC', sans-serif;
+    color: var(--gold-light);
+    letter-spacing: 0.2em;
+    font-size: 1rem;
+  }
+
+  /* Mapping table */
+  .mapping-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: 2.5rem 0;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.35);
+    background: rgba(255,255,255,0.02);
+  }
+  .mapping-table thead th {
+    background: rgba(201, 166, 74, 0.15);
+    color: var(--gold-light);
+    padding: 1rem 1.1rem;
+    font-family: 'Noto Sans SC', sans-serif;
+    font-weight: 500;
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    text-align: left;
+    border-bottom: 1px solid rgba(201,166,74,0.3);
+  }
+  .mapping-table tbody td {
+    padding: 0.9rem 1.1rem;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    font-size: 0.92rem;
+    vertical-align: top;
+    line-height: 1.7;
+  }
+  .mapping-table tbody tr { transition: background 0.2s; }
+  .mapping-table tbody tr:hover { background: rgba(255,255,255,0.04); }
+  .mapping-table tbody tr:last-child td { border-bottom: 0; }
+  .fable-col { color: #ecdfb6; font-weight: 500; white-space: nowrap; font-family: 'Noto Serif SC', serif; }
+  .tech-col { color: #8ab4f8; font-family: 'Cormorant Garamond', 'Noto Sans SC', serif; font-weight: 500; font-style: italic; }
+  .desc-col { color: #b0b0c0; font-family: 'Noto Sans SC', sans-serif; font-size: 0.88rem; }
+
+  .core-quote {
+    text-align: center;
+    margin: 3.5rem 0 1rem;
+    padding: 2rem 1rem;
+    border-top: 1px solid rgba(201,166,74,0.25);
+    border-bottom: 1px solid rgba(201,166,74,0.25);
+  }
+  .core-quote p {
+    font-family: 'Noto Serif SC', serif;
+    font-size: clamp(1.1rem, 2.4vw, 1.4rem);
+    color: var(--gold-light);
+    font-style: italic;
+    line-height: 2.1;
+    letter-spacing: 0.05em;
+  }
+
+  /* ============ TECH SECTION ============ */
+  .tech-section {
+    background: linear-gradient(180deg, #f0e8d4 0%, #e8dec0 100%);
+    padding: 5.5rem 0 4rem;
+  }
+  .tech-section h2 {
+    font-size: clamp(1.6rem, 3.5vw, 2.1rem);
+    text-align: center;
+    margin-bottom: 0.6rem;
+    color: var(--ink);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+  }
+  .tech-section .tech-sub {
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--gold);
+    letter-spacing: 0.2em;
+    margin-bottom: 3rem;
+    font-size: 0.95rem;
+  }
+  .tech-card {
+    background: #fefcf4;
+    border-radius: 10px;
+    padding: 2rem 2rem 1.6rem;
+    margin-bottom: 1.5rem;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid rgba(160, 122, 44, 0.15);
+    position: relative;
+  }
+  .tech-card h3 {
+    font-size: 1.15rem;
+    color: var(--rust);
+    margin-bottom: 1rem;
+    font-family: 'Noto Sans SC', sans-serif;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid rgba(160, 122, 44, 0.18);
+  }
+  .tech-card h3 .num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px; height: 28px;
+    background: var(--gold-pale);
+    color: var(--gold);
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: 1rem;
+    border-radius: 50%;
+    font-style: italic;
+  }
+  .tech-card p {
+    margin-bottom: 0.9rem;
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+    line-height: 1.85;
+  }
+  .tech-card ul { list-style: none; padding: 0; margin: 0.5rem 0 0.5rem; }
+  .tech-card ul li {
+    padding: 0.45rem 0 0.45rem 1.8rem;
+    position: relative;
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    line-height: 1.7;
+  }
+  .tech-card ul li::before {
+    content: '◆';
+    position: absolute;
+    left: 0.3rem;
+    color: var(--gold-light);
+    font-size: 0.7rem;
+    top: 0.7rem;
+  }
+  .tech-card ul li strong { color: var(--rust); }
+  .tech-card .ref-list li::before { content: '※'; color: var(--gold); }
+
+  /* ============ FOOTER ============ */
+  .footer {
+    text-align: center;
+    padding: 4rem 1.5rem 3rem;
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    background: var(--paper-deep);
+    letter-spacing: 0.1em;
+  }
+  .footer-mark {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    color: var(--gold);
+    letter-spacing: 0.5em;
+    margin-bottom: 1.2rem;
+  }
+  .footer p { margin-bottom: 0.5rem; }
+  .footer a { color: var(--gold); text-decoration: none; border-bottom: 1px dashed var(--gold-light); }
+
+  /* ============ ANIMATION ============ */
+  .fade-in { opacity: 0; transform: translateY(28px); transition: opacity 0.9s ease, transform 0.9s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    .chapter { padding: 4rem 0 2rem; }
+    .illustration { padding: 1.2rem 1rem; margin: 2rem auto; }
+    .workshop-diagram { grid-template-columns: repeat(2, 1fr); }
+    .mapping-table thead th, .mapping-table tbody td { padding: 0.7rem 0.7rem; font-size: 0.82rem; }
+    .tech-card { padding: 1.5rem 1.3rem; }
+    .hero-clockwork { margin-bottom: 1.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== HERO ==================== -->
+<section class="hero">
+  <div class="hero-clockwork">
+    <svg viewBox="0 0 420 420" xmlns="http://www.w3.org/2000/svg">
+      <!-- outer glow ring -->
+      <defs>
+        <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#c9a64a" stop-opacity="0.25"/>
+          <stop offset="100%" stop-color="#c9a64a" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#e8c878"/>
+          <stop offset="100%" stop-color="#a07a2c"/>
+        </linearGradient>
+        <linearGradient id="brass-dim" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#b8923e"/>
+          <stop offset="100%" stop-color="#7a5a1e"/>
+        </linearGradient>
+      </defs>
+      <circle cx="210" cy="210" r="200" fill="url(#glow)"/>
+
+      <!-- outer clock face -->
+      <circle cx="210" cy="210" r="170" fill="#1d1a26" stroke="url(#brass)" stroke-width="3"/>
+      <circle cx="210" cy="210" r="160" fill="none" stroke="#c9a64a" stroke-width="0.5" opacity="0.4"/>
+
+      <!-- hour ticks (Roman numerals would be too cluttered, use ticks) -->
+      <g stroke="#c9a64a" stroke-width="2" opacity="0.7">
+        <line x1="210" y1="48" x2="210" y2="62"/>
+        <line x1="210" y1="358" x2="210" y2="372"/>
+        <line x1="48" y1="210" x2="62" y2="210"/>
+        <line x1="358" y1="210" x2="372" y2="210"/>
+      </g>
+      <g stroke="#c9a64a" stroke-width="1" opacity="0.5">
+        <line x1="291" y1="69" x2="285" y2="83"/>
+        <line x1="350" y1="129" x2="336" y2="135"/>
+        <line x1="350" y1="291" x2="336" y2="285"/>
+        <line x1="291" y1="351" x2="285" y2="337"/>
+        <line x1="129" y1="351" x2="135" y2="337"/>
+        <line x1="70" y1="291" x2="84" y2="285"/>
+        <line x1="70" y1="129" x2="84" y2="135"/>
+        <line x1="129" y1="69" x2="135" y2="83"/>
+      </g>
+
+      <!-- Roman numerals -->
+      <g font-family="Cormorant Garamond, serif" font-size="18" fill="#c9a64a" text-anchor="middle" font-style="italic">
+        <text x="210" y="82">XII</text>
+        <text x="338" y="217">III</text>
+        <text x="210" y="346">VI</text>
+        <text x="82" y="217">IX</text>
+      </g>
+
+      <!-- large gear (behind) -->
+      <g class="gear-large" transform="translate(135 285)">
+        <g>
+          <circle r="42" fill="url(#brass-dim)" opacity="0.85"/>
+          <g fill="url(#brass-dim)" opacity="0.85">
+            <rect x="-4" y="-50" width="8" height="14"/>
+            <rect x="-4" y="36" width="8" height="14"/>
+            <rect x="-50" y="-4" width="14" height="8"/>
+            <rect x="36" y="-4" width="14" height="8"/>
+            <rect x="-4" y="-50" width="8" height="14" transform="rotate(45)"/>
+            <rect x="-4" y="36" width="8" height="14" transform="rotate(45)"/>
+            <rect x="-50" y="-4" width="14" height="8" transform="rotate(45)"/>
+            <rect x="36" y="-4" width="14" height="8" transform="rotate(45)"/>
+            <rect x="-4" y="-50" width="8" height="14" transform="rotate(22.5)"/>
+            <rect x="-4" y="-50" width="8" height="14" transform="rotate(67.5)"/>
+            <rect x="-4" y="36" width="8" height="14" transform="rotate(22.5)"/>
+            <rect x="-4" y="36" width="8" height="14" transform="rotate(67.5)"/>
+            <rect x="-4" y="-50" width="8" height="14" transform="rotate(112.5)"/>
+            <rect x="-4" y="-50" width="8" height="14" transform="rotate(157.5)"/>
+            <rect x="-4" y="-50" width="8" height="14" transform="rotate(202.5)"/>
+            <rect x="-4" y="-50" width="8" height="14" transform="rotate(247.5)"/>
+          </g>
+          <circle r="22" fill="#1d1a26"/>
+          <circle r="6" fill="url(#brass)"/>
+        </g>
+      </g>
+
+      <!-- mid gear -->
+      <g class="gear-mid" transform="translate(285 145)">
+        <g>
+          <circle r="32" fill="url(#brass)" opacity="0.9"/>
+          <g fill="url(#brass)">
+            <rect x="-3" y="-40" width="6" height="12"/>
+            <rect x="-3" y="28" width="6" height="12"/>
+            <rect x="-40" y="-3" width="12" height="6"/>
+            <rect x="28" y="-3" width="12" height="6"/>
+            <rect x="-3" y="-40" width="6" height="12" transform="rotate(45)"/>
+            <rect x="-3" y="28" width="6" height="12" transform="rotate(45)"/>
+            <rect x="-40" y="-3" width="12" height="6" transform="rotate(45)"/>
+            <rect x="28" y="-3" width="12" height="6" transform="rotate(45)"/>
+            <rect x="-3" y="-40" width="6" height="12" transform="rotate(22.5)"/>
+            <rect x="-3" y="-40" width="6" height="12" transform="rotate(67.5)"/>
+            <rect x="-3" y="-40" width="6" height="12" transform="rotate(112.5)"/>
+            <rect x="-3" y="-40" width="6" height="12" transform="rotate(157.5)"/>
+            <rect x="-3" y="-40" width="6" height="12" transform="rotate(202.5)"/>
+            <rect x="-3" y="-40" width="6" height="12" transform="rotate(247.5)"/>
+          </g>
+          <circle r="16" fill="#1d1a26"/>
+          <circle r="4" fill="#e8c878"/>
+        </g>
+      </g>
+
+      <!-- small gear -->
+      <g class="gear-small" transform="translate(290 285)">
+        <g>
+          <circle r="20" fill="url(#brass)" opacity="0.95"/>
+          <g fill="url(#brass)">
+            <rect x="-2" y="-26" width="4" height="8"/>
+            <rect x="-2" y="18" width="4" height="8"/>
+            <rect x="-26" y="-2" width="8" height="4"/>
+            <rect x="18" y="-2" width="8" height="4"/>
+            <rect x="-2" y="-26" width="4" height="8" transform="rotate(45)"/>
+            <rect x="-2" y="18" width="4" height="8" transform="rotate(45)"/>
+            <rect x="-26" y="-2" width="8" height="4" transform="rotate(45)"/>
+            <rect x="18" y="-2" width="8" height="4" transform="rotate(45)"/>
+          </g>
+          <circle r="9" fill="#1d1a26"/>
+          <circle r="2.5" fill="#f4ead2"/>
+        </g>
+      </g>
+
+      <!-- pendulum -->
+      <g class="pendulum">
+        <line x1="210" y1="118" x2="210" y2="288" stroke="url(#brass)" stroke-width="2.5"/>
+        <circle cx="210" cy="295" r="18" fill="url(#brass)" stroke="#7a5a1e" stroke-width="1"/>
+        <circle cx="206" cy="290" r="4" fill="#f4ead2" opacity="0.5"/>
+      </g>
+
+      <!-- center pivot -->
+      <circle cx="210" cy="118" r="6" fill="#c9a64a"/>
+      <circle cx="210" cy="118" r="2" fill="#1d1a26"/>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">一则关于</div>
+    <h1>钟表匠与水车工坊</h1>
+    <div class="hero-divider"></div>
+    <p class="subtitle">关于「不再亲自转动轮子」的寓言</p>
+  </div>
+  <div class="scroll-hint">向下滚动</div>
+</section>
+
+<!-- ==================== CHAPTER 1 ==================== -->
+<article class="chapter fade-in" id="ch1">
+  <div class="container">
+    <div class="chapter-header">
+      <div class="chapter-number">Chapter I</div>
+      <h2 class="chapter-title">亲手打磨</h2>
+    </div>
+
+    <div class="illustration">
+      <span class="corner-tr"></span><span class="corner-br"></span>
+      <div class="illust-scene">
+        <svg viewBox="0 0 460 280" xmlns="http://www.w3.org/2000/svg">
+          <!-- wall -->
+          <rect x="0" y="0" width="460" height="200" fill="#e8d8b4"/>
+          <rect x="0" y="200" width="460" height="80" fill="#7a5530"/>
+          <!-- wall planks -->
+          <g stroke="#c9a868" stroke-width="0.5" opacity="0.5">
+            <line x1="0" y1="60" x2="460" y2="60"/>
+            <line x1="0" y1="120" x2="460" y2="120"/>
+          </g>
+          <!-- window -->
+          <rect x="40" y="40" width="80" height="80" fill="#9ec5d8" stroke="#7a5530" stroke-width="3"/>
+          <line x1="80" y1="40" x2="80" y2="120" stroke="#7a5530" stroke-width="3"/>
+          <line x1="40" y1="80" x2="120" y2="80" stroke="#7a5530" stroke-width="3"/>
+          <!-- distant mountain through window -->
+          <polygon points="40,90 70,55 100,80 120,65 120,120 40,120" fill="#6a8aa0" opacity="0.5"/>
+          <!-- hanging lamp -->
+          <line x1="240" y1="0" x2="240" y2="35" stroke="#5a4030" stroke-width="2"/>
+          <ellipse cx="240" cy="50" rx="22" ry="18" fill="#8a5a30" stroke="#5a4030" stroke-width="2"/>
+          <ellipse cx="240" cy="60" rx="18" ry="10" fill="#f4d068" opacity="0.7"/>
+          <!-- shelf with mini clocks -->
+          <rect x="320" y="60" width="120" height="6" fill="#7a5530"/>
+          <!-- mini clock 1 -->
+          <rect x="330" y="32" width="22" height="28" fill="#c9a64a" stroke="#7a5530" stroke-width="1.5"/>
+          <circle cx="341" cy="46" r="6" fill="#fefcf4"/>
+          <line x1="341" y1="46" x2="341" y2="42" stroke="#2a241c" stroke-width="1"/>
+          <line x1="341" y1="46" x2="344" y2="46" stroke="#2a241c" stroke-width="1"/>
+          <!-- mini clock 2 round -->
+          <circle cx="372" cy="48" r="11" fill="#c9a64a" stroke="#7a5530" stroke-width="1.5"/>
+          <circle cx="372" cy="48" r="7" fill="#fefcf4"/>
+          <line x1="372" y1="48" x2="372" y2="43" stroke="#2a241c" stroke-width="1"/>
+          <line x1="372" y1="48" x2="376" y2="49" stroke="#2a241c" stroke-width="1"/>
+          <!-- mini clock 3 -->
+          <rect x="392" y="36" width="26" height="24" fill="#c9a64a" stroke="#7a5530" stroke-width="1.5"/>
+          <circle cx="405" cy="48" r="7" fill="#fefcf4"/>
+          <line x1="405" y1="48" x2="405" y2="44" stroke="#2a241c" stroke-width="1"/>
+          <!-- workbench -->
+          <rect x="80" y="170" width="320" height="14" fill="#8a5a30" stroke="#5a4030" stroke-width="1.5"/>
+          <rect x="90" y="184" width="8" height="40" fill="#5a4030"/>
+          <rect x="382" y="184" width="8" height="40" fill="#5a4030"/>
+          <!-- tools on bench -->
+          <rect x="100" y="160" width="40" height="12" fill="#a07a2c" stroke="#5a4030"/>
+          <circle cx="120" cy="156" r="3" fill="#7a5530"/>
+          <!-- tiny gears scattered -->
+          <g transform="translate(160 168)">
+            <circle r="6" fill="#c9a64a" stroke="#7a5530"/>
+            <circle r="2" fill="#5a4030"/>
+          </g>
+          <g transform="translate(180 165)">
+            <circle r="4" fill="#a07a2c" stroke="#5a4030"/>
+          </g>
+          <!-- clockmaker figure -->
+          <!-- body -->
+          <path d="M 230 165 Q 215 160 210 175 L 210 220 L 250 220 L 250 175 Q 245 160 230 165 Z" fill="#6a4a2a"/>
+          <!-- apron -->
+          <path d="M 215 180 L 245 180 L 250 220 L 210 220 Z" fill="#c9a86a" opacity="0.8"/>
+          <!-- head -->
+          <circle cx="230" cy="148" r="14" fill="#e8b890"/>
+          <!-- hair / cap -->
+          <path d="M 218 138 Q 230 130 242 138 L 242 144 Q 230 140 218 144 Z" fill="#5a4030"/>
+          <!-- beard -->
+          <path d="M 222 155 Q 230 168 238 155 Q 234 162 226 162 Z" fill="#f4ead2" opacity="0.85"/>
+          <!-- spectacles -->
+          <circle cx="225" cy="148" r="3.5" fill="none" stroke="#2a241c" stroke-width="1.2"/>
+          <circle cx="235" cy="148" r="3.5" fill="none" stroke="#2a241c" stroke-width="1.2"/>
+          <line x1="228.5" y1="148" x2="231.5" y2="148" stroke="#2a241c" stroke-width="1"/>
+          <!-- arms holding clock -->
+          <path d="M 215 178 Q 210 195 220 200" fill="none" stroke="#6a4a2a" stroke-width="6" stroke-linecap="round"/>
+          <path d="M 245 178 Q 250 195 240 200" fill="none" stroke="#6a4a2a" stroke-width="6" stroke-linecap="round"/>
+          <!-- small clock in hands -->
+          <circle cx="230" cy="200" r="11" fill="#c9a64a" stroke="#5a4030" stroke-width="1.5"/>
+          <circle cx="230" cy="200" r="8" fill="#fefcf4"/>
+          <line x1="230" y1="200" x2="230" y2="194" stroke="#2a241c" stroke-width="1.2"/>
+          <line x1="230" y1="200" x2="234" y2="202" stroke="#2a241c" stroke-width="1.2"/>
+          <circle cx="230" cy="200" r="1" fill="#2a241c"/>
+          <!-- light beam from window -->
+          <polygon points="120,80 460,170 460,200 120,120" fill="#f4ead2" opacity="0.18"/>
+        </svg>
+      </div>
+      <div class="illust-caption">炉火映在他眉间，每一只钟都是亲手所成</div>
+    </div>
+
+    <p class="lead">山谷里住着一位钟表匠。他手艺精湛，方圆百里的人都来找他造钟。</p>
+    <p>每一只钟，从锻齿轮到调游丝，都是他亲手完成。日子久了，名声大了，订单也多了。他一个人忙不过来了。</p>
+
+    <blockquote>这是最早的时代——一切靠自己的双手。</blockquote>
+  </div>
+</article>
+
+<div class="divider">· · ·</div>
+
+<!-- ==================== CHAPTER 2 ==================== -->
+<article class="chapter fade-in" id="ch2">
+  <div class="container">
+    <div class="chapter-header">
+      <div class="chapter-number">Chapter II</div>
+      <h2 class="chapter-title">收徒授艺</h2>
+    </div>
+
+    <div class="illustration">
+      <span class="corner-tr"></span><span class="corner-br"></span>
+      <div class="illust-scene">
+        <svg viewBox="0 0 460 280" xmlns="http://www.w3.org/2000/svg">
+          <!-- floor and wall -->
+          <rect x="0" y="0" width="460" height="200" fill="#ebdcb8"/>
+          <rect x="0" y="200" width="460" height="80" fill="#8a5a30"/>
+          <!-- master in center, larger -->
+          <g transform="translate(230 0)">
+            <ellipse cx="0" cy="225" rx="40" ry="6" fill="#5a4030" opacity="0.3"/>
+            <path d="M -22 180 Q -28 220 -22 230 L 22 230 Q 28 220 22 180 Z" fill="#5a3a20"/>
+            <!-- apron -->
+            <path d="M -18 190 L 18 190 L 22 230 L -22 230 Z" fill="#c9a86a"/>
+            <circle cx="0" cy="155" r="18" fill="#e8b890"/>
+            <path d="M -16 140 Q 0 130 16 140 L 16 150 Q 0 145 -16 150 Z" fill="#2a241c"/>
+            <path d="M -10 165 Q 0 178 10 165 Q 6 175 0 175 Q -6 175 -10 165 Z" fill="#f4ead2"/>
+            <!-- spectacles -->
+            <circle cx="-6" cy="155" r="4" fill="none" stroke="#2a241c" stroke-width="1.2"/>
+            <circle cx="6" cy="155" r="4" fill="none" stroke="#2a241c" stroke-width="1.2"/>
+            <line x1="-2" y1="155" x2="2" y2="155" stroke="#2a241c" stroke-width="1"/>
+            <!-- pointing arms left -->
+            <path d="M -18 195 Q -45 205 -70 195" fill="none" stroke="#5a3a20" stroke-width="7" stroke-linecap="round"/>
+            <circle cx="-72" cy="195" r="4" fill="#e8b890"/>
+            <!-- pointing arms right -->
+            <path d="M 18 195 Q 45 205 70 195" fill="none" stroke="#5a3a20" stroke-width="7" stroke-linecap="round"/>
+            <circle cx="72" cy="195" r="4" fill="#e8b890"/>
+          </g>
+
+          <!-- apprentice left -->
+          <g transform="translate(80 0)">
+            <ellipse cx="0" cy="240" rx="32" ry="5" fill="#5a4030" opacity="0.3"/>
+            <path d="M -18 195 Q -22 235 -18 245 L 18 245 Q 22 235 18 195 Z" fill="#4a6b3a"/>
+            <circle cx="0" cy="175" r="14" fill="#e8b890"/>
+            <path d="M -12 165 Q 0 156 12 165 L 12 173 Q 0 168 -12 173 Z" fill="#6a4a2a"/>
+            <!-- arms working -->
+            <path d="M -14 205 Q -20 220 -10 230" fill="none" stroke="#4a6b3a" stroke-width="5" stroke-linecap="round"/>
+            <path d="M 14 205 Q 20 220 10 230" fill="none" stroke="#4a6b3a" stroke-width="5" stroke-linecap="round"/>
+            <!-- small clock part on bench -->
+            <rect x="-15" y="232" width="30" height="6" fill="#8a5a30"/>
+            <circle cx="0" cy="228" r="5" fill="#c9a64a" stroke="#5a4030" stroke-width="1"/>
+            <!-- sweat drop -->
+            <ellipse cx="16" cy="170" rx="3" ry="5" fill="#7ab5cc"/>
+            <!-- speech bubble -->
+            <path d="M 30 130 L 80 130 Q 90 130 90 140 L 90 158 Q 90 168 80 168 L 50 168 L 35 178 L 40 168 L 30 168 Q 20 168 20 158 L 20 140 Q 20 130 30 130 Z" fill="#fefcf4" stroke="#a07a2c" stroke-width="1.2"/>
+            <text x="55" y="155" font-family="Noto Sans SC, sans-serif" font-size="14" fill="#8a3d22" text-anchor="middle" font-weight="600">回滚！</text>
+          </g>
+
+          <!-- apprentice right -->
+          <g transform="translate(380 0)">
+            <ellipse cx="0" cy="240" rx="32" ry="5" fill="#5a4030" opacity="0.3"/>
+            <path d="M -18 195 Q -22 235 -18 245 L 18 245 Q 22 235 18 195 Z" fill="#2f5d6b"/>
+            <circle cx="0" cy="175" r="14" fill="#e8b890"/>
+            <path d="M -12 165 Q 0 156 12 165 L 12 173 Q 0 168 -12 173 Z" fill="#6a4a2a"/>
+            <path d="M -14 205 Q -20 220 -10 230" fill="none" stroke="#2f5d6b" stroke-width="5" stroke-linecap="round"/>
+            <path d="M 14 205 Q 20 220 10 230" fill="none" stroke="#2f5d6b" stroke-width="5" stroke-linecap="round"/>
+            <rect x="-15" y="232" width="30" height="6" fill="#8a5a30"/>
+            <circle cx="0" cy="228" r="5" fill="#c9a64a" stroke="#5a4030" stroke-width="1"/>
+            <ellipse cx="-16" cy="170" rx="3" ry="5" fill="#7ab5cc"/>
+            <!-- speech bubble -->
+            <path d="M -30 130 L -80 130 Q -90 130 -90 140 L -90 158 Q -90 168 -80 168 L -50 168 L -35 178 L -40 168 L -30 168 Q -20 168 -20 158 L -20 140 Q -20 130 -30 130 Z" fill="#fefcf4" stroke="#a07a2c" stroke-width="1.2"/>
+            <text x="-55" y="155" font-family="Noto Sans SC, sans-serif" font-size="14" fill="#8a3d22" text-anchor="middle" font-weight="600">继续！</text>
+          </g>
+        </svg>
+      </div>
+      <div class="illust-caption">他以为自己解放了双手，却变成了一台人肉传令机</div>
+    </div>
+
+    <p class="lead">钟表匠收了几个学徒。他很快发现，学徒们虽然手笨，但学东西很快。只要他交代得够清楚——"齿轮直径三寸，齿数三十六，误差不超过半分"——他们就能干得八九不离十。</p>
+    <p>他很高兴。终于不用事事亲自动手了。</p>
+    <p>但他很快发现了新问题。他每天要做的不再是造钟，而是<strong>不停地喊话</strong>：</p>
+
+    <div class="dialogue-box">
+      <p>那个齿轮再打磨一下。</p>
+      <p>不对，继续。</p>
+      <p>你改了哪里？</p>
+      <p>还是不行，回滚到上一版。</p>
+      <p>继续继续继续……</p>
+    </div>
+
+    <p>学徒干一阵，他就得检查一阵。检查完再吩咐下一步，再检查，再吩咐……他以为自己解放了双手，结果发现自己变成了<strong>一台人肉传令机</strong>。</p>
+
+    <blockquote>他有了帮手。但帮手的每一步，仍然需要他亲自推动。</blockquote>
+  </div>
+</article>
+
+<div class="divider">· · ·</div>
+
+<!-- ==================== CHAPTER 3 ==================== -->
+<article class="chapter fade-in" id="ch3">
+  <div class="container">
+    <div class="chapter-header">
+      <div class="chapter-number">Chapter III</div>
+      <h2 class="chapter-title">两个学徒打架</h2>
+    </div>
+
+    <div class="illustration">
+      <span class="corner-tr"></span><span class="corner-br"></span>
+      <div class="illust-scene">
+        <svg viewBox="0 0 460 280" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="460" height="200" fill="#f0d8c8"/>
+          <rect x="0" y="200" width="460" height="80" fill="#7a5530"/>
+          <!-- workbench -->
+          <rect x="100" y="180" width="260" height="14" fill="#8a5a30" stroke="#5a4030"/>
+          <rect x="108" y="194" width="6" height="35" fill="#5a4030"/>
+          <rect x="346" y="194" width="6" height="35" fill="#5a4030"/>
+          <!-- shattered clock pieces -->
+          <g transform="translate(230 165)">
+            <!-- broken case halves -->
+            <path d="M -28 -20 L -10 -30 L -5 -10 L -22 0 Z" fill="#c9a64a" stroke="#5a4030" stroke-width="1.2"/>
+            <path d="M 10 -32 L 26 -18 L 18 0 L 5 -10 Z" fill="#c9a64a" stroke="#5a4030" stroke-width="1.2"/>
+            <!-- gears flying -->
+            <g transform="translate(-40 -45) rotate(-15)">
+              <circle r="9" fill="#a07a2c" stroke="#5a4030"/>
+              <circle r="3" fill="#5a4030"/>
+              <g fill="#a07a2c">
+                <rect x="-1.5" y="-12" width="3" height="4"/>
+                <rect x="-1.5" y="8" width="3" height="4"/>
+                <rect x="-12" y="-1.5" width="4" height="3"/>
+                <rect x="8" y="-1.5" width="4" height="3"/>
+              </g>
+            </g>
+            <g transform="translate(35 -50) rotate(25)">
+              <circle r="7" fill="#a07a2c" stroke="#5a4030"/>
+              <circle r="2" fill="#5a4030"/>
+            </g>
+            <g transform="translate(0 -55) rotate(45)">
+              <circle r="6" fill="#c9a64a" stroke="#5a4030"/>
+            </g>
+            <!-- spring uncoiled -->
+            <path d="M -15 -15 Q -25 -20 -30 -10 Q -22 -5 -28 5 Q -20 8 -25 18" fill="none" stroke="#a07a2c" stroke-width="1.5"/>
+            <!-- screws -->
+            <circle cx="-45" cy="5" r="3" fill="#7a5530"/>
+            <line x1="-45" y1="2" x2="-45" y2="8" stroke="#2a241c" stroke-width="0.8"/>
+            <circle cx="40" cy="10" r="3" fill="#7a5530"/>
+            <line x1="40" y1="7" x2="40" y2="13" stroke="#2a241c" stroke-width="0.8"/>
+            <!-- screw between them - the contested one -->
+            <circle cx="0" cy="-5" r="4" fill="#8a3d22" stroke="#2a241c" stroke-width="1"/>
+            <line x1="-3" y1="-5" x2="3" y2="-5" stroke="#fefcf4" stroke-width="1"/>
+            <!-- impact burst -->
+            <g stroke="#8a3d22" stroke-width="2.5" fill="none">
+              <path d="M 0 -70 L -3 -55 L 3 -55 Z" fill="#f4d068"/>
+              <path d="M -50 -45 L -38 -38 L -45 -32 Z" fill="#f4d068"/>
+              <path d="M 50 -45 L 38 -38 L 45 -32 Z" fill="#f4d068"/>
+            </g>
+            <text x="0" y="-75" font-family="Cormorant Garamond, serif" font-size="22" fill="#8a3d22" text-anchor="middle" font-weight="700" font-style="italic">CRASH!</text>
+          </g>
+
+          <!-- left apprentice angry -->
+          <g transform="translate(80 0)">
+            <ellipse cx="0" cy="245" rx="30" ry="4" fill="#5a4030" opacity="0.3"/>
+            <path d="M -16 200 Q -20 240 -16 248 L 16 248 Q 20 240 16 200 Z" fill="#4a6b3a"/>
+            <circle cx="0" cy="180" r="13" fill="#e8b890"/>
+            <path d="M -10 170 Q 0 162 10 170 L 10 178 Q 0 173 -10 178 Z" fill="#6a4a2a"/>
+            <!-- angry eyebrows -->
+            <line x1="-7" y1="177" x2="-3" y2="180" stroke="#2a241c" stroke-width="1.5"/>
+            <line x1="7" y1="177" x2="3" y2="180" stroke="#2a241c" stroke-width="1.5"/>
+            <!-- mouth -->
+            <path d="M -3 188 Q 0 186 3 188" stroke="#2a241c" stroke-width="1.2" fill="none"/>
+            <!-- arm pointing -->
+            <path d="M 14 215 Q 30 215 50 218" fill="none" stroke="#4a6b3a" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="52" cy="218" r="4" fill="#e8b890"/>
+            <!-- anger lines -->
+            <line x1="-15" y1="158" x2="-18" y2="150" stroke="#8a3d22" stroke-width="1.5"/>
+            <line x1="0" y1="155" x2="0" y2="148" stroke="#8a3d22" stroke-width="1.5"/>
+            <line x1="15" y1="158" x2="18" y2="150" stroke="#8a3d22" stroke-width="1.5"/>
+          </g>
+
+          <!-- right apprentice angry -->
+          <g transform="translate(380 0)">
+            <ellipse cx="0" cy="245" rx="30" ry="4" fill="#5a4030" opacity="0.3"/>
+            <path d="M -16 200 Q -20 240 -16 248 L 16 248 Q 20 240 16 200 Z" fill="#2f5d6b"/>
+            <circle cx="0" cy="180" r="13" fill="#e8b890"/>
+            <path d="M -10 170 Q 0 162 10 170 L 10 178 Q 0 173 -10 178 Z" fill="#6a4a2a"/>
+            <line x1="-7" y1="177" x2="-3" y2="180" stroke="#2a241c" stroke-width="1.5"/>
+            <line x1="7" y1="177" x2="3" y2="180" stroke="#2a241c" stroke-width="1.5"/>
+            <path d="M -3 188 Q 0 186 3 188" stroke="#2a241c" stroke-width="1.2" fill="none"/>
+            <path d="M -14 215 Q -30 215 -50 218" fill="none" stroke="#2f5d6b" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="-52" cy="218" r="4" fill="#e8b890"/>
+            <line x1="-15" y1="158" x2="-18" y2="150" stroke="#8a3d22" stroke-width="1.5"/>
+            <line x1="0" y1="155" x2="0" y2="148" stroke="#8a3d22" stroke-width="1.5"/>
+            <line x1="15" y1="158" x2="18" y2="150" stroke="#8a3d22" stroke-width="1.5"/>
+          </g>
+        </svg>
+      </div>
+      <div class="illust-caption">两人同时拧了同一颗螺丝，座钟散了架</div>
+    </div>
+
+    <p class="lead">更头疼的事发生了。</p>
+    <p>有一次，他让两个学徒同时改造同一只座钟——一个调指针，一个换发条。两个人没打招呼，同时拧了同一颗螺丝。</p>
+    <p>座钟散了架。</p>
+
+    <blockquote>多个帮手同时干活，如果没有隔离，比一个人干还容易出错。</blockquote>
+  </div>
+</article>
+
+<div class="divider">· · ·</div>
+
+<!-- ==================== CHAPTER 4 ==================== -->
+<article class="chapter fade-in" id="ch4">
+  <div class="container">
+    <div class="chapter-header">
+      <div class="chapter-number">Chapter IV</div>
+      <h2 class="chapter-title">老检验员</h2>
+    </div>
+
+    <div class="illustration">
+      <span class="corner-tr"></span><span class="corner-br"></span>
+      <div class="illust-scene">
+        <svg viewBox="0 0 460 280" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="460" height="200" fill="#e0e0ec"/>
+          <rect x="0" y="200" width="460" height="80" fill="#6a6a78"/>
+          <!-- inspection desk -->
+          <rect x="60" y="195" width="340" height="10" fill="#5a4030"/>
+          <rect x="70" y="205" width="6" height="40" fill="#3a2a1a"/>
+          <rect x="384" y="205" width="6" height="40" fill="#3a2a1a"/>
+
+          <!-- clipboard left -->
+          <g transform="translate(110 130)">
+            <rect x="-25" y="0" width="50" height="68" fill="#c9a64a" rx="2"/>
+            <rect x="-22" y="5" width="44" height="58" fill="#fefcf4"/>
+            <rect x="-8" y="-4" width="16" height="8" fill="#5a4030" rx="1"/>
+            <!-- checklist lines -->
+            <g stroke="#a07a2c" stroke-width="0.8">
+              <line x1="-18" y1="14" x2="18" y2="14"/>
+              <line x1="-18" y1="22" x2="18" y2="22"/>
+              <line x1="-18" y1="30" x2="18" y2="30"/>
+              <line x1="-18" y1="38" x2="18" y2="38"/>
+              <line x1="-18" y1="46" x2="18" y2="46"/>
+              <line x1="-18" y1="54" x2="18" y2="54"/>
+            </g>
+            <!-- checkmarks -->
+            <text x="-15" y="17" font-size="6" fill="#4a6b3a">✓</text>
+            <text x="-15" y="25" font-size="6" fill="#4a6b3a">✓</text>
+            <text x="-15" y="33" font-size="6" fill="#4a6b3a">✓</text>
+            <text x="-15" y="41" font-size="6" fill="#8a3d22">✗</text>
+            <text x="-15" y="49" font-size="6" fill="#4a6b3a">✓</text>
+          </g>
+
+          <!-- magnifying glass on right -->
+          <g transform="translate(340 145)">
+            <circle r="32" fill="rgba(154, 197, 216, 0.3)" stroke="#5a4030" stroke-width="3"/>
+            <circle r="28" fill="none" stroke="#fefcf4" stroke-width="1" opacity="0.6"/>
+            <line x1="22" y1="22" x2="50" y2="50" stroke="#5a4030" stroke-width="6" stroke-linecap="round"/>
+            <line x1="22" y1="22" x2="50" y2="50" stroke="#7a5530" stroke-width="3" stroke-linecap="round"/>
+            <!-- magnified gear inside -->
+            <g>
+              <circle r="12" fill="#c9a64a" stroke="#5a4030" stroke-width="0.8"/>
+              <g fill="#c9a64a">
+                <rect x="-1.5" y="-15" width="3" height="4"/>
+                <rect x="-1.5" y="11" width="3" height="4"/>
+                <rect x="-15" y="-1.5" width="4" height="3"/>
+                <rect x="11" y="-1.5" width="4" height="3"/>
+                <rect x="-1.5" y="-15" width="3" height="4" transform="rotate(45)"/>
+                <rect x="-1.5" y="11" width="3" height="4" transform="rotate(45)"/>
+                <rect x="-15" y="-1.5" width="4" height="3" transform="rotate(45)"/>
+                <rect x="11" y="-1.5" width="4" height="3" transform="rotate(45)"/>
+              </g>
+              <circle r="4" fill="#5a4030"/>
+            </g>
+          </g>
+
+          <!-- inspector center -->
+          <g transform="translate(230 0)">
+            <ellipse cx="0" cy="245" rx="38" ry="5" fill="#3a3a48" opacity="0.4"/>
+            <!-- long robe -->
+            <path d="M -28 175 Q -36 245 -32 255 L 32 255 Q 36 245 28 175 Z" fill="#3a3a48"/>
+            <!-- white collar -->
+            <path d="M -10 175 L 10 175 L 8 188 L -8 188 Z" fill="#fefcf4"/>
+            <!-- head -->
+            <circle cx="0" cy="150" r="18" fill="#e8b890"/>
+            <!-- bald top -->
+            <path d="M -16 144 Q 0 130 16 144" fill="#e8b890"/>
+            <!-- white beard -->
+            <path d="M -14 158 Q -16 178 -8 182 Q 0 184 8 182 Q 16 178 14 158 Q 8 166 0 166 Q -8 166 -14 158 Z" fill="#fefcf4"/>
+            <!-- monocle -->
+            <circle cx="6" cy="152" r="5" fill="rgba(154,197,216,0.4)" stroke="#2a241c" stroke-width="1.5"/>
+            <line x1="6" y1="158" x2="8" y2="166" stroke="#2a241c" stroke-width="0.6"/>
+            <!-- eye behind monocle -->
+            <circle cx="6" cy="152" r="1" fill="#2a241c"/>
+            <!-- other eye -->
+            <circle cx="-6" cy="152" r="1.2" fill="#2a241c"/>
+            <!-- arms -->
+            <path d="M -25 195 Q -50 200 -75 195" fill="none" stroke="#3a3a48" stroke-width="6" stroke-linecap="round"/>
+            <path d="M 25 195 Q 50 200 75 195" fill="none" stroke="#3a3a48" stroke-width="6" stroke-linecap="round"/>
+          </g>
+
+          <!-- PASS stamp -->
+          <g transform="translate(190 240) rotate(-8)">
+            <rect x="-22" y="-10" width="44" height="20" fill="none" stroke="#4a6b3a" stroke-width="2"/>
+            <text x="0" y="4" font-family="Cormorant Garamond, serif" font-size="14" fill="#4a6b3a" text-anchor="middle" font-weight="700" letter-spacing="2">PASS</text>
+          </g>
+          <!-- FAIL stamp -->
+          <g transform="translate(270 240) rotate(6)">
+            <rect x="-22" y="-10" width="44" height="20" fill="none" stroke="#8a3d22" stroke-width="2"/>
+            <text x="0" y="4" font-family="Cormorant Garamond, serif" font-size="14" fill="#8a3d22" text-anchor="middle" font-weight="700" letter-spacing="2">FAIL</text>
+          </g>
+        </svg>
+      </div>
+      <div class="illust-caption">独立的眼，才看得见自己看不见的瑕疵</div>
+    </div>
+
+    <p class="lead">钟表匠想到了一个办法。</p>
+    <p>他请了一位老检验员。这位检验员跟学徒毫无关系——<strong>他既不动手造钟，也不听学徒的解释</strong>。他只拿一把精密卡尺，按照钟表匠事先写好的验收标准，逐项检查。</p>
+    <p>不合格？打回去。合格了？盖章通过。</p>
+    <p>钟表匠发现，学徒自己检查自己的活，总是觉得"差不多了吧"。但老检验员一看，总能挑出毛病。</p>
+
+    <blockquote>让干活的人自己验收，就像让运动员自己当裁判——永远觉得自己没问题。独立的检验者，才是质量的底线。</blockquote>
+  </div>
+</article>
+
+<div class="divider">· · ·</div>
+
+<!-- ==================== CHAPTER 5 ==================== -->
+<article class="chapter fade-in" id="ch5">
+  <div class="container">
+    <div class="chapter-header">
+      <div class="chapter-number">Chapter V</div>
+      <h2 class="chapter-title">水车</h2>
+    </div>
+
+    <div class="illustration">
+      <span class="corner-tr"></span><span class="corner-br"></span>
+      <div class="illust-scene">
+        <svg viewBox="0 0 460 300" xmlns="http://www.w3.org/2000/svg">
+          <!-- sky -->
+          <rect x="0" y="0" width="460" height="180" fill="#cfe2e8"/>
+          <!-- distant hills -->
+          <path d="M 0 130 Q 80 90 160 120 Q 240 100 320 125 Q 400 105 460 130 L 460 180 L 0 180 Z" fill="#9ab5a8" opacity="0.7"/>
+          <path d="M 0 150 Q 100 120 200 145 Q 320 125 460 150 L 460 200 L 0 200 Z" fill="#7a9a8a" opacity="0.8"/>
+          <!-- ground -->
+          <rect x="0" y="200" width="460" height="100" fill="#9aa37a"/>
+          <!-- stream -->
+          <path d="M 0 240 Q 100 230 180 245 Q 260 260 340 245 Q 400 235 460 248 L 460 280 L 0 280 Z" fill="#7ab5cc"/>
+          <path d="M 30 250 Q 100 245 180 255" fill="none" stroke="#fefcf4" stroke-width="1" opacity="0.6"/>
+          <path d="M 240 252 Q 320 258 400 252" fill="none" stroke="#fefcf4" stroke-width="1" opacity="0.6"/>
+
+          <!-- workshop building -->
+          <g transform="translate(280 100)">
+            <!-- roof -->
+            <path d="M -50 30 L 0 0 L 80 0 L 100 -10 L 50 -40 L -50 -40 Z" fill="#8a3d22"/>
+            <path d="M -50 30 L 50 -40" fill="none" stroke="#5a2a18" stroke-width="0.5"/>
+            <path d="M -45 25 L 55 -35" fill="none" stroke="#5a2a18" stroke-width="0.5"/>
+            <!-- walls -->
+            <rect x="-50" y="30" width="120" height="80" fill="#d8c098"/>
+            <!-- timber frame -->
+            <g stroke="#5a4030" stroke-width="3" fill="none">
+              <rect x="-50" y="30" width="120" height="80"/>
+              <line x1="-50" y1="60" x2="70" y2="60"/>
+              <line x1="-50" y1="90" x2="70" y2="90"/>
+              <line x1="-20" y1="30" x2="-20" y2="110"/>
+              <line x1="20" y1="30" x2="20" y2="110"/>
+              <line x1="50" y1="30" x2="50" y2="110"/>
+              <line x1="-50" y1="30" x2="-20" y2="60"/>
+              <line x1="-20" y1="60" x2="20" y2="30"/>
+              <line x1="20" y1="60" x2="50" y2="30"/>
+            </g>
+            <!-- door -->
+            <rect x="-8" y="80" width="20" height="30" fill="#5a3a20"/>
+            <circle cx="8" cy="95" r="1.5" fill="#c9a64a"/>
+            <!-- window -->
+            <rect x="-42" y="40" width="14" height="14" fill="#7a9aac"/>
+            <line x1="-35" y1="40" x2="-35" y2="54" stroke="#5a4030" stroke-width="0.8"/>
+            <line x1="-42" y1="47" x2="-28" y2="47" stroke="#5a4030" stroke-width="0.8"/>
+            <rect x="30" y="70" width="14" height="14" fill="#7a9aac"/>
+            <line x1="37" y1="70" x2="37" y2="84" stroke="#5a4030" stroke-width="0.8"/>
+            <line x1="30" y1="77" x2="44" y2="77" stroke="#5a4030" stroke-width="0.8"/>
+            <!-- smoke from chimney -->
+            <rect x="55" y="-20" width="10" height="20" fill="#7a5530"/>
+            <path d="M 60 -25 Q 55 -35 62 -42 Q 70 -50 65 -60" fill="none" stroke="#b0b0b0" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+          </g>
+
+          <!-- water wheel -->
+          <g transform="translate(140 220)">
+            <!-- axle support -->
+            <rect x="-35" y="-50" width="6" height="50" fill="#5a4030"/>
+            <rect x="-58" y="-2" width="46" height="6" fill="#5a4030"/>
+            <!-- wheel -->
+            <g>
+              <circle r="50" fill="none" stroke="#5a3a20" stroke-width="6"/>
+              <circle r="42" fill="none" stroke="#5a3a20" stroke-width="2"/>
+              <circle r="6" fill="#5a3a20"/>
+              <!-- 8 spokes -->
+              <g stroke="#5a3a20" stroke-width="3">
+                <line x1="0" y1="-50" x2="0" y2="50"/>
+                <line x1="-50" y1="0" x2="50" y2="0"/>
+                <line x1="-35" y1="-35" x2="35" y2="35"/>
+                <line x1="-35" y1="35" x2="35" y2="-35"/>
+              </g>
+              <!-- paddle blades -->
+              <g fill="#7a5530" stroke="#5a3a20" stroke-width="1">
+                <rect x="-4" y="-58" width="8" height="16"/>
+                <rect x="-4" y="42" width="8" height="16"/>
+                <rect x="-58" y="-4" width="16" height="8"/>
+                <rect x="42" y="-4" width="16" height="8"/>
+                <rect x="-4" y="-58" width="8" height="16" transform="rotate(45)"/>
+                <rect x="-4" y="42" width="8" height="16" transform="rotate(45)"/>
+                <rect x="-58" y="-4" width="16" height="8" transform="rotate(45)"/>
+                <rect x="42" y="-4" width="16" height="8" transform="rotate(45)"/>
+              </g>
+            </g>
+            <!-- splashing water -->
+            <g fill="#fefcf4" opacity="0.7">
+              <ellipse cx="-50" cy="50" rx="6" ry="3"/>
+              <ellipse cx="-58" cy="48" rx="3" ry="2"/>
+              <ellipse cx="-45" cy="55" rx="4" ry="2"/>
+            </g>
+          </g>
+
+          <!-- fisherman sitting on rock -->
+          <g transform="translate(380 230)">
+            <!-- rock -->
+            <ellipse cx="0" cy="20" rx="22" ry="8" fill="#7a7a72"/>
+            <path d="M -20 20 Q -22 5 -10 0 Q 0 -2 12 2 Q 22 8 20 20" fill="#9a9a92" stroke="#5a5a52" stroke-width="0.8"/>
+            <!-- figure -->
+            <ellipse cx="0" cy="-12" rx="9" ry="11" fill="#6a4a2a"/>
+            <circle cx="0" cy="-22" r="7" fill="#e8b890"/>
+            <!-- straw hat -->
+            <ellipse cx="0" cy="-28" rx="14" ry="3" fill="#c9a86a"/>
+            <path d="M -6 -28 Q 0 -34 6 -28 L 5 -25 L -5 -25 Z" fill="#a07a2c"/>
+            <!-- arm holding rod -->
+            <path d="M 6 -10 Q 14 -8 18 -14" fill="none" stroke="#6a4a2a" stroke-width="4" stroke-linecap="round"/>
+            <!-- fishing rod -->
+            <line x1="18" y1="-14" x2="55" y2="-30" stroke="#5a4030" stroke-width="1.5"/>
+            <!-- line -->
+            <line x1="55" y1="-30" x2="60" y2="15" stroke="#2a241c" stroke-width="0.5"/>
+          </g>
+
+          <!-- bird -->
+          <g transform="translate(100 60)" fill="none" stroke="#3a3a48" stroke-width="1.5" stroke-linecap="round">
+            <path d="M 0 0 Q 6 -4 12 0"/>
+            <path d="M 12 0 Q 18 -4 24 0"/>
+          </g>
+          <g transform="translate(180 80)" fill="none" stroke="#3a3a48" stroke-width="1.5" stroke-linecap="round">
+            <path d="M 0 0 Q 4 -3 8 0"/>
+            <path d="M 8 0 Q 12 -3 16 0"/>
+          </g>
+        </svg>
+      </div>
+      <div class="illust-caption">他不再亲自转动每一只齿轮——他让水来转</div>
+    </div>
+
+    <p class="lead">这一切运转了一阵，钟表匠又陷入了新的烦恼。</p>
+    <p>工坊太忙了。他每天要发出几百次指令——"打磨这个"、"检查那个"、"组装这只"、"修订那个"。即使有学徒和检验员，他也是<strong>整个工坊的瓶颈</strong>。如果他病了一天，工坊就停摆一天。</p>
+    <p>他望着窗外的小溪，发了很久的呆。</p>
+    <p>有一天，他做了一个大胆的决定：他要建一座<strong>水车</strong>。</p>
+
+    <div class="workshop-diagram">
+      <div class="workshop-room">
+        <svg viewBox="0 0 40 40"><rect x="6" y="14" width="28" height="20" fill="#c9a64a" stroke="#5a4030" stroke-width="1.5"/><circle cx="14" cy="22" r="3" fill="#5a4030"/><rect x="22" y="20" width="10" height="3" fill="#5a4030"/></svg>
+        <div class="room-label">粗加工间</div>
+      </div>
+      <div class="workshop-room">
+        <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="10" fill="#c9a64a" stroke="#5a4030" stroke-width="1.5"/><g fill="#c9a64a" stroke="#5a4030" stroke-width="1"><rect x="18" y="6" width="4" height="4"/><rect x="18" y="30" width="4" height="4"/><rect x="6" y="18" width="4" height="4"/><rect x="30" y="18" width="4" height="4"/></g><circle cx="20" cy="20" r="3" fill="#5a4030"/></svg>
+        <div class="room-label">齿轮间</div>
+      </div>
+      <div class="workshop-room">
+        <svg viewBox="0 0 40 40"><rect x="10" y="10" width="20" height="24" fill="#c9a64a" stroke="#5a4030" stroke-width="1.5"/><circle cx="20" cy="22" r="6" fill="#fefcf4" stroke="#5a4030" stroke-width="0.8"/><line x1="20" y1="22" x2="20" y2="18" stroke="#2a241c" stroke-width="1"/><line x1="20" y1="22" x2="23" y2="23" stroke="#2a241c" stroke-width="1"/></svg>
+        <div class="room-label">组装间</div>
+      </div>
+      <div class="workshop-room">
+        <svg viewBox="0 0 40 40"><path d="M 10 30 L 20 8 L 30 30 Z" fill="#c9a64a" stroke="#5a4030" stroke-width="1.5"/><circle cx="20" cy="22" r="2" fill="#8a3d22"/><circle cx="16" cy="26" r="1.5" fill="#4a6b3a"/><circle cx="24" cy="26" r="1.5" fill="#2f5d6b"/></svg>
+        <div class="room-label">装饰间</div>
+      </div>
+      <div class="workshop-room highlight">
+        <svg viewBox="0 0 40 40"><circle cx="16" cy="16" r="7" fill="none" stroke="#5a4030" stroke-width="2"/><line x1="21" y1="21" x2="32" y2="32" stroke="#5a4030" stroke-width="3" stroke-linecap="round"/><rect x="6" y="26" width="12" height="10" fill="#fefcf4" stroke="#5a4030"/><line x1="9" y1="30" x2="15" y2="30" stroke="#a07a2c" stroke-width="0.6"/><line x1="9" y1="33" x2="15" y2="33" stroke="#a07a2c" stroke-width="0.6"/></svg>
+        <div class="room-label">检验间</div>
+      </div>
+      <div class="workshop-room">
+        <svg viewBox="0 0 40 40"><rect x="8" y="12" width="24" height="22" fill="#c9a86a" stroke="#5a4030" stroke-width="1.5"/><path d="M 8 12 L 20 6 L 32 12" fill="#a07a2c" stroke="#5a4030" stroke-width="1.5"/><line x1="8" y1="22" x2="32" y2="22" stroke="#5a4030" stroke-width="1"/></svg>
+        <div class="room-label">包装间</div>
+      </div>
+      <div class="workshop-arrow">水流 ───→ 各间皆动</div>
+    </div>
+
+    <p>水从山上引下来，流经一道道沟渠，推动一个个轮子。每个轮子带动一台机器——有打磨齿轮的、有抛光指针的、有清洗零件的。整个工坊都被水力驱动起来。</p>
+    <p>从那以后，他不再是<strong>一个不停喊话的指挥者</strong>，而是一个<strong>建造工坊的设计师</strong>。</p>
+
+    <blockquote>真正的解放，不是有更多学徒帮你干活，而是建一座<strong>不再需要你亲自转动轮子</strong>的工坊。</blockquote>
+  </div>
+</article>
+
+<div class="divider">· · ·</div>
+
+<!-- ==================== CHAPTER 6 ==================== -->
+<article class="chapter fade-in" id="ch6">
+  <div class="container">
+    <div class="chapter-header">
+      <div class="chapter-number">Chapter VI</div>
+      <h2 class="chapter-title">水车不是万能的</h2>
+    </div>
+
+    <div class="illustration">
+      <span class="corner-tr"></span><span class="corner-br"></span>
+      <div class="illust-scene">
+        <svg viewBox="0 0 460 280" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="460" height="200" fill="#f0e8d4"/>
+          <rect x="0" y="200" width="460" height="80" fill="#8a7a5a"/>
+          <!-- center: written instruction "美丽的钟" -->
+          <g transform="translate(230 50)">
+            <rect x="-70" y="-25" width="140" height="50" fill="#fefcf4" stroke="#a07a2c" stroke-width="1.5" rx="3"/>
+            <text x="0" y="-5" font-family="Noto Serif SC, serif" font-size="13" fill="#5a4030" text-anchor="middle">订单 ·  造一只</text>
+            <text x="0" y="14" font-family="Noto Serif SC, serif" font-size="18" fill="#8a3d22" text-anchor="middle" font-weight="700" letter-spacing="3">"美丽的钟"</text>
+          </g>
+          <!-- arrows pointing down to varied results -->
+          <g stroke="#a07a2c" stroke-width="1.5" fill="none">
+            <path d="M 200 80 Q 130 110 90 140" marker-end="url(#arr)"/>
+            <path d="M 215 85 Q 200 120 195 145" marker-end="url(#arr)"/>
+            <path d="M 245 85 Q 260 120 265 145" marker-end="url(#arr)"/>
+            <path d="M 260 80 Q 330 110 370 140" marker-end="url(#arr)"/>
+          </g>
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 0 L 10 5 L 0 10 Z" fill="#a07a2c"/>
+            </marker>
+          </defs>
+
+          <!-- variant 1: carved wooden -->
+          <g transform="translate(90 180)">
+            <rect x="-20" y="-30" width="40" height="50" fill="#7a4a20" stroke="#3a2a10" stroke-width="1.5"/>
+            <path d="M -20 -30 Q -15 -38 0 -36 Q 15 -38 20 -30" fill="#5a3a18" stroke="#3a2a10" stroke-width="1.5"/>
+            <circle cx="0" cy="-5" r="11" fill="#fefcf4" stroke="#3a2a10" stroke-width="1"/>
+            <line x1="0" y1="-5" x2="0" y2="-12" stroke="#2a241c" stroke-width="1.2"/>
+            <line x1="0" y1="-5" x2="4" y2="-3" stroke="#2a241c" stroke-width="1.2"/>
+            <!-- carvings -->
+            <path d="M -18 -25 Q -10 -22 -18 -18" fill="none" stroke="#3a2a10" stroke-width="0.8"/>
+            <path d="M 18 -25 Q 10 -22 18 -18" fill="none" stroke="#3a2a10" stroke-width="0.8"/>
+            <text x="0" y="35" font-family="Noto Sans SC, sans-serif" font-size="10" fill="#5a4030" text-anchor="middle">学徒甲 · 雕花木钟</text>
+          </g>
+          <!-- variant 2: golden tall -->
+          <g transform="translate(195 175)">
+            <rect x="-12" y="-40" width="24" height="55" fill="#e8c878" stroke="#7a5a1e" stroke-width="1.5"/>
+            <ellipse cx="0" cy="-40" rx="14" ry="4" fill="#c9a64a" stroke="#7a5a1e" stroke-width="1.5"/>
+            <circle cx="0" cy="-22" r="8" fill="#fefcf4" stroke="#7a5a1e" stroke-width="1"/>
+            <line x1="0" y1="-22" x2="0" y2="-27" stroke="#2a241c" stroke-width="1"/>
+            <line x1="0" y1="-22" x2="3" y2="-21" stroke="#2a241c" stroke-width="1"/>
+            <!-- shine -->
+            <line x1="-15" y1="-50" x2="-12" y2="-46" stroke="#fefcf4" stroke-width="1"/>
+            <line x1="15" y1="-50" x2="12" y2="-46" stroke="#fefcf4" stroke-width="1"/>
+            <text x="0" y="40" font-family="Noto Sans SC, sans-serif" font-size="10" fill="#5a4030" text-anchor="middle">学徒乙 · 鎏金细钟</text>
+          </g>
+          <!-- variant 3: hexagonal -->
+          <g transform="translate(265 175)">
+            <polygon points="0,-32 20,-20 20,4 0,16 -20,4 -20,-20" fill="#a07a2c" stroke="#5a4030" stroke-width="1.5"/>
+            <circle cx="0" cy="-8" r="10" fill="#fefcf4" stroke="#5a4030" stroke-width="1"/>
+            <line x1="0" y1="-8" x2="0" y2="-14" stroke="#2a241c" stroke-width="1"/>
+            <line x1="0" y1="-8" x2="4" y2="-6" stroke="#2a241c" stroke-width="1"/>
+            <text x="0" y="40" font-family="Noto Sans SC, sans-serif" font-size="10" fill="#5a4030" text-anchor="middle">学徒丙 · 六角铜钟</text>
+          </g>
+          <!-- variant 4: round simple -->
+          <g transform="translate(370 175)">
+            <circle r="24" fill="#c9a64a" stroke="#5a4030" stroke-width="1.5"/>
+            <circle r="18" fill="#fefcf4" stroke="#5a4030" stroke-width="1"/>
+            <line x1="0" y1="0" x2="0" y2="-12" stroke="#2a241c" stroke-width="1.5"/>
+            <line x1="0" y1="0" x2="8" y2="3" stroke="#2a241c" stroke-width="1.5"/>
+            <circle r="2" fill="#2a241c"/>
+            <text x="0" y="42" font-family="Noto Sans SC, sans-serif" font-size="10" fill="#5a4030" text-anchor="middle">学徒丁 · 简约挂钟</text>
+          </g>
+
+          <!-- frustrated master in corner with question mark -->
+          <g transform="translate(40 90)">
+            <text font-family="Cormorant Garamond, serif" font-size="38" fill="#8a3d22" font-weight="700">?</text>
+          </g>
+        </svg>
+      </div>
+      <div class="illust-caption">"美丽" 是含混的——每个学徒画出不同的钟</div>
+    </div>
+
+    <p class="lead">水车工坊运转得越好，钟表匠越发现一件事：<strong>不是所有的钟都能用水车造</strong>。</p>
+    <p>有人来订一只"普通的座钟"——这种活儿，水车干得又快又好。但要是有人来订一只"特别的钟"，要镶宝石、要刻图案、要会报时还能放音乐……水车就转不动了。</p>
+    <p>水车擅长<strong>重复且明确</strong>的活儿。但每一只"特别的钟"，都是独一无二的设计，需要钟表匠亲自坐在桌前，一笔一笔画图、一刀一刀雕刻。</p>
+    <p>更微妙的是——他发现，有时候自己给水车的<strong>指令模糊</strong>，水车也会闹笑话。比如他说"造一只美丽的钟"，水车就照着以前那些被夸过"美丽"的钟，混合出一个怪模怪样的东西。</p>
+
+    <blockquote>水车不是钟表匠。它只是一台<strong>放大器</strong>——你的指令清晰，它就高效；你的指令含混，它就乱来。</blockquote>
+  </div>
+</article>
+
+<div class="divider">· · ·</div>
+
+<!-- ==================== CHAPTER 7 ==================== -->
+<article class="chapter fade-in" id="ch7">
+  <div class="container">
+    <div class="chapter-header">
+      <div class="chapter-number">Chapter VII</div>
+      <h2 class="chapter-title">传播</h2>
+    </div>
+
+    <div class="illustration">
+      <span class="corner-tr"></span><span class="corner-br"></span>
+      <div class="illust-scene">
+        <svg viewBox="0 0 460 280" xmlns="http://www.w3.org/2000/svg">
+          <!-- sky -->
+          <rect x="0" y="0" width="460" height="190" fill="#e0e8d8"/>
+          <!-- ground -->
+          <rect x="0" y="190" width="460" height="90" fill="#9aa37a"/>
+          <!-- rolling hills with multiple workshops -->
+          <path d="M 0 200 Q 100 180 200 195 Q 300 175 460 200 L 460 230 L 0 230 Z" fill="#7a9a8a" opacity="0.7"/>
+          <!-- connecting paths -->
+          <g stroke="#a07a2c" stroke-width="1.2" fill="none" stroke-dasharray="4,3" opacity="0.6">
+            <path d="M 80 160 Q 160 200 230 170"/>
+            <path d="M 230 170 Q 300 200 380 165"/>
+            <path d="M 80 160 Q 100 100 180 90"/>
+            <path d="M 230 170 Q 240 100 320 95"/>
+          </g>
+
+          <!-- workshop 1 -->
+          <g transform="translate(80 130)">
+            <path d="M -22 10 L 0 -8 L 22 10 Z" fill="#8a3d22"/>
+            <rect x="-22" y="10" width="44" height="30" fill="#d8c098" stroke="#5a4030" stroke-width="1"/>
+            <rect x="-5" y="22" width="10" height="18" fill="#5a3a20"/>
+            <rect x="-16" y="16" width="6" height="6" fill="#7a9aac"/>
+            <!-- mini waterwheel -->
+            <g transform="translate(-32 28)">
+              <circle r="11" fill="none" stroke="#5a3a20" stroke-width="2"/>
+              <circle r="2" fill="#5a3a20"/>
+              <line x1="-11" y1="0" x2="11" y2="0" stroke="#5a3a20" stroke-width="1.2"/>
+              <line x1="0" y1="-11" x2="0" y2="11" stroke="#5a3a20" stroke-width="1.2"/>
+              <line x1="-8" y1="-8" x2="8" y2="8" stroke="#5a3a20" stroke-width="1.2"/>
+              <line x1="-8" y1="8" x2="8" y2="-8" stroke="#5a3a20" stroke-width="1.2"/>
+            </g>
+            <ellipse cx="-32" cy="40" rx="14" ry="2" fill="#7ab5cc" opacity="0.7"/>
+          </g>
+
+          <!-- workshop 2 (center, larger - original) -->
+          <g transform="translate(230 145)">
+            <path d="M -28 10 L 0 -14 L 28 10 Z" fill="#8a3d22"/>
+            <rect x="-28" y="10" width="56" height="38" fill="#d8c098" stroke="#5a4030" stroke-width="1.5"/>
+            <rect x="-6" y="26" width="12" height="22" fill="#5a3a20"/>
+            <rect x="-22" y="16" width="8" height="8" fill="#7a9aac"/>
+            <rect x="14" y="16" width="8" height="8" fill="#7a9aac"/>
+            <!-- waterwheel -->
+            <g transform="translate(-40 36)">
+              <circle r="13" fill="none" stroke="#5a3a20" stroke-width="2"/>
+              <circle r="2.5" fill="#5a3a20"/>
+              <line x1="-13" y1="0" x2="13" y2="0" stroke="#5a3a20" stroke-width="1.5"/>
+              <line x1="0" y1="-13" x2="0" y2="13" stroke="#5a3a20" stroke-width="1.5"/>
+              <line x1="-9" y1="-9" x2="9" y2="9" stroke="#5a3a20" stroke-width="1.5"/>
+              <line x1="-9" y1="9" x2="9" y2="-9" stroke="#5a3a20" stroke-width="1.5"/>
+            </g>
+            <ellipse cx="-40" cy="50" rx="18" ry="3" fill="#7ab5cc" opacity="0.7"/>
+            <!-- "origin" star -->
+            <text x="0" y="-22" font-family="Cormorant Garamond, serif" font-size="14" fill="#c9a64a" text-anchor="middle" font-style="italic">★</text>
+          </g>
+
+          <!-- workshop 3 -->
+          <g transform="translate(380 130)">
+            <path d="M -22 10 L 0 -8 L 22 10 Z" fill="#8a3d22"/>
+            <rect x="-22" y="10" width="44" height="30" fill="#d8c098" stroke="#5a4030" stroke-width="1"/>
+            <rect x="-5" y="22" width="10" height="18" fill="#5a3a20"/>
+            <rect x="10" y="16" width="6" height="6" fill="#7a9aac"/>
+            <g transform="translate(28 28)">
+              <circle r="11" fill="none" stroke="#5a3a20" stroke-width="2"/>
+              <circle r="2" fill="#5a3a20"/>
+              <line x1="-11" y1="0" x2="11" y2="0" stroke="#5a3a20" stroke-width="1.2"/>
+              <line x1="0" y1="-11" x2="0" y2="11" stroke="#5a3a20" stroke-width="1.2"/>
+              <line x1="-8" y1="-8" x2="8" y2="8" stroke="#5a3a20" stroke-width="1.2"/>
+              <line x1="-8" y1="8" x2="8" y2="-8" stroke="#5a3a20" stroke-width="1.2"/>
+            </g>
+            <ellipse cx="28" cy="40" rx="14" ry="2" fill="#7ab5cc" opacity="0.7"/>
+          </g>
+
+          <!-- workshop 4 (upper) -->
+          <g transform="translate(180 75)">
+            <path d="M -18 8 L 0 -8 L 18 8 Z" fill="#8a3d22"/>
+            <rect x="-18" y="8" width="36" height="24" fill="#d8c098" stroke="#5a4030" stroke-width="1"/>
+            <rect x="-4" y="18" width="8" height="14" fill="#5a3a20"/>
+            <g transform="translate(-26 22)">
+              <circle r="8" fill="none" stroke="#5a3a20" stroke-width="1.5"/>
+              <line x1="-8" y1="0" x2="8" y2="0" stroke="#5a3a20" stroke-width="1"/>
+              <line x1="0" y1="-8" x2="0" y2="8" stroke="#5a3a20" stroke-width="1"/>
+            </g>
+          </g>
+
+          <!-- workshop 5 (upper) -->
+          <g transform="translate(320 80)">
+            <path d="M -18 8 L 0 -8 L 18 8 Z" fill="#8a3d22"/>
+            <rect x="-18" y="8" width="36" height="24" fill="#d8c098" stroke="#5a4030" stroke-width="1"/>
+            <rect x="-4" y="18" width="8" height="14" fill="#5a3a20"/>
+            <g transform="translate(24 22)">
+              <circle r="8" fill="none" stroke="#5a3a20" stroke-width="1.5"/>
+              <line x1="-8" y1="0" x2="8" y2="0" stroke="#5a3a20" stroke-width="1"/>
+              <line x1="0" y1="-8" x2="0" y2="8" stroke="#5a3a20" stroke-width="1"/>
+            </g>
+          </g>
+
+          <!-- birds flying between -->
+          <g stroke="#3a3a48" stroke-width="1.2" fill="none" stroke-linecap="round" opacity="0.7">
+            <path d="M 130 50 Q 134 46 138 50"/>
+            <path d="M 138 50 Q 142 46 146 50"/>
+            <path d="M 260 45 Q 264 41 268 45"/>
+            <path d="M 268 45 Q 272 41 276 45"/>
+          </g>
+
+          <!-- sun -->
+          <circle cx="400" cy="35" r="14" fill="#f4d068" opacity="0.7"/>
+          <g stroke="#f4d068" stroke-width="1.2" opacity="0.5">
+            <line x1="400" y1="14" x2="400" y2="8"/>
+            <line x1="400" y1="56" x2="400" y2="62"/>
+            <line x1="379" y1="35" x2="373" y2="35"/>
+            <line x1="421" y1="35" x2="427" y2="35"/>
+            <line x1="386" y1="21" x2="382" y2="17"/>
+            <line x1="414" y1="49" x2="418" y2="53"/>
+          </g>
+        </svg>
+      </div>
+      <div class="illust-caption">水车的图纸，沿着山谷一路传开</div>
+    </div>
+
+    <p class="lead">钟表匠的工坊变得越来越有名。其他工坊的人来参观，惊讶地发现：他似乎并不忙。</p>
+    <p>"你怎么做到的？"他们问。</p>
+    <p>钟表匠说："我把<strong>怎么造一只钟</strong>的方法画成了图纸，挂在墙上。每一道工序、每一个标准、每一种例外，都写得清清楚楚。学徒照着图纸做，水车照着图纸转，检验员照着图纸验。"</p>
+    <p>"那如果图纸有错呢？"</p>
+    <p>"那就改图纸。"他说，"我现在的工作不是<strong>造钟</strong>，而是<strong>不断改进图纸</strong>。每一次发现问题、每一次工艺改良，都沉淀到图纸里。下一次，水车就会做得更好。"</p>
+
+    <blockquote>知识，从藏在脑子里的手艺，变成了挂在墙上的图纸；从一个人的能力，变成了整个工坊的能力。</blockquote>
+
+    <p style="text-align: center; margin-top: 2.5rem; font-family: 'Cormorant Garamond', serif; font-style: italic; color: var(--gold); font-size: 1.1rem;">—— 寓言完 ——</p>
+  </div>
+</article>
+
+<!-- ==================== REVEAL ==================== -->
+<section class="reveal">
+  <div class="container">
+    <div class="reveal-eyebrow">原来如此</div>
+    <h2>这个寓言，讲的是什么？</h2>
+    <p class="reveal-intro">这则寓言里的每一个角色、每一道工序、每一次顿悟，<br>都对应着 Addy Osmani 提出的一个工程概念。</p>
+
+    <div class="concept-block">
+      <div class="concept-name">Loop Engineering</div>
+      <div class="concept-desc">循 · 环 · 工 · 程</div>
+    </div>
+
+    <table class="mapping-table">
+      <thead>
+        <tr>
+          <th style="width: 26%;">寓言中的</th>
+          <th style="width: 28%;">技术上的</th>
+          <th>含义</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="fable-col">钟表匠</td>
+          <td class="tech-col">The Engineer</td>
+          <td class="desc-col">不再亲自动手，而是设计整个系统的工程师</td>
+        </tr>
+        <tr>
+          <td class="fable-col">学徒</td>
+          <td class="tech-col">AI Agent / Coding Assistant</td>
+          <td class="desc-col">能干活但需要指令的执行者，每一步都依赖上层调度</td>
+        </tr>
+        <tr>
+          <td class="fable-col">不停喊话</td>
+          <td class="tech-col">Tight Human-in-the-Loop</td>
+          <td class="desc-col">人作为瓶颈不停推动 Agent，效率被人的反应速度限制</td>
+        </tr>
+        <tr>
+          <td class="fable-col">两个学徒打架</td>
+          <td class="tech-col">Lack of Isolation</td>
+          <td class="desc-col">多 Agent 并发改同一份代码 / 资源时的冲突</td>
+        </tr>
+        <tr>
+          <td class="fable-col">隔离的工位</td>
+          <td class="tech-col">Worktrees / Sandboxes</td>
+          <td class="desc-col">为每个 Agent 分配独立工作目录，避免互相破坏</td>
+        </tr>
+        <tr>
+          <td class="fable-col">老检验员</td>
+          <td class="tech-col">Independent Verifier / LLM-as-Judge</td>
+          <td class="desc-col">不参与生产的独立审核者，按预设标准把关质量</td>
+        </tr>
+        <tr>
+          <td class="fable-col">验收标准</td>
+          <td class="tech-col">Specs / Rubrics / Test Cases</td>
+          <td class="desc-col">事先写好、独立于执行者的明确判定准则</td>
+        </tr>
+        <tr>
+          <td class="fable-col">水车工坊</td>
+          <td class="tech-col">The Automation Loop</td>
+          <td class="desc-col">由触发器、Agent、验证器闭合而成的自驱动循环</td>
+        </tr>
+        <tr>
+          <td class="fable-col">水流（驱动力）</td>
+          <td class="tech-col">Events / Triggers</td>
+          <td class="desc-col">事件、commit、PR、定时任务，是循环的动力源</td>
+        </tr>
+        <tr>
+          <td class="fable-col">"美丽的钟"</td>
+          <td class="tech-col">Ambiguous Prompt</td>
+          <td class="desc-col">指令模糊时，自动化反而会放大不确定性</td>
+        </tr>
+        <tr>
+          <td class="fable-col">特别的钟</td>
+          <td class="tech-col">Non-Repeatable Craft Work</td>
+          <td class="desc-col">无法被自动化的、依赖创造与判断力的高密度工作</td>
+        </tr>
+        <tr>
+          <td class="fable-col">墙上的图纸</td>
+          <td class="tech-col">Skills / Playbooks / SOPs</td>
+          <td class="desc-col">沉淀下来的可复用工艺规范，让知识从大脑迁移到系统</td>
+        </tr>
+        <tr>
+          <td class="fable-col">改进图纸</td>
+          <td class="tech-col">Continuous Improvement of the Loop</td>
+          <td class="desc-col">人的核心工作变成"改进循环本身"，而非循环内的某一步</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="core-quote">
+      <p>"未来的工程师，不是更快地<br>造每一只钟的人，<br>而是建一座<strong>不再需要他亲自<br>转动轮子</strong>的工坊的人。"</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TECH SUPPLEMENT ==================== -->
+<section class="tech-section">
+  <div class="container">
+    <h2>技术增补</h2>
+    <p class="tech-sub">从故事到实践 · 可选阅读</p>
+
+    <div class="tech-card">
+      <h3><span class="num">I</span> 形式化定义</h3>
+      <p>Addy Osmani 于 2026 年提出的 <strong>Loop Engineering</strong>（循环工程），核心命题是：</p>
+      <blockquote style="margin: 1rem 0; padding: 1rem 1.2rem; border-left: 3px solid var(--gold-light); background: var(--gold-pale); font-style: italic; color: var(--ink-soft); border-radius: 0 6px 6px 0; font-size: 0.95rem;">
+        从"人写代码、AI 辅助"，转向"人设计循环、AI 在循环里自驱"。
+      </blockquote>
+      <p>核心抽象是一个由<strong>触发器（Trigger）→ Agent 执行（Act）→ 独立验证（Verify）→ 状态更新（Persist）</strong>构成的闭环，工程师的工作是<strong>设计、监控、改进</strong>这个循环，而不是在循环里替 Agent 做决定。</p>
+    </div>
+
+    <div class="tech-card">
+      <h3><span class="num">II</span> 六大核心框架</h3>
+      <ul>
+        <li><strong>Automations · 自动化触发</strong> — commit、cron、webhook、聊天指令；让循环不必由人启动</li>
+        <li><strong>Worktrees · 工作隔离</strong> — 为每个并发 Agent 分配独立分支或目录，避免共享状态冲突</li>
+        <li><strong>Skills · 可复用工艺</strong> — 把"怎么造一只钟"沉淀成可调用的 SOP 文档，让 Agent 不必每次重新发明</li>
+        <li><strong>Connectors · 外部接入</strong> — 让 Agent 能读写 GitHub / Jira / Notion / DB 等真实系统，而非只读上下文</li>
+        <li><strong>Sub Agents · 子任务分派</strong> — 主 Agent 分派给独立子 Agent，互不污染上下文，可并行可串行</li>
+        <li><strong>State · 持久化状态</strong> — 循环之间共享的知识库、记忆、待办，让一次失败的尝试不被遗忘</li>
+      </ul>
+    </div>
+
+    <div class="tech-card">
+      <h3><span class="num">III</span> 演进脉络</h3>
+      <table class="tech-table" style="width: 100%; border-collapse: collapse; margin-top: 0.5rem; font-family: 'Noto Sans SC', sans-serif; font-size: 0.88rem;">
+        <thead>
+          <tr style="background: var(--gold-pale);">
+            <th style="padding: 0.7rem; text-align: left; color: var(--gold); font-weight: 500; border-bottom: 2px solid rgba(160,122,44,0.3);">阶段</th>
+            <th style="padding: 0.7rem; text-align: left; color: var(--gold); font-weight: 500; border-bottom: 2px solid rgba(160,122,44,0.3);">范式</th>
+            <th style="padding: 0.7rem; text-align: left; color: var(--gold); font-weight: 500; border-bottom: 2px solid rgba(160,122,44,0.3);">人的角色</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td style="padding: 0.6rem; color: var(--ink-soft); border-bottom: 1px solid rgba(160,122,44,0.12);">手工时代</td><td style="padding: 0.6rem; color: var(--ink-soft); border-bottom: 1px solid rgba(160,122,44,0.12);">人写所有代码</td><td style="padding: 0.6rem; color: var(--ink-soft); border-bottom: 1px solid rgba(160,122,44,0.12);">工匠</td></tr>
+          <tr><td style="padding: 0.6rem; color: var(--ink-soft); border-bottom: 1px solid rgba(160,122,44,0.12);">Copilot 时代</td><td style="padding: 0.6rem; color: var(--ink-soft); border-bottom: 1px solid rgba(160,122,44,0.12);">AI 行内补全</td><td style="padding: 0.6rem; color: var(--ink-soft); border-bottom: 1px solid rgba(160,122,44,0.12);">工匠 + 助手</td></tr>
+          <tr><td style="padding: 0.6rem; color: var(--ink-soft); border-bottom: 1px solid rgba(160,122,44,0.12);">Vibe Coding</td><td style="padding: 0.6rem; color: var(--ink-soft); border-bottom: 1px solid rgba(160,122,44,0.12);">对话生成 + 人验收</td><td style="padding: 0.6rem; color: var(--ink-soft); border-bottom: 1px solid rgba(160,122,44,0.12);">指挥者</td></tr>
+          <tr><td style="padding: 0.6rem; color: var(--rust); font-weight: 600;">Loop Engineering</td><td style="padding: 0.6rem; color: var(--rust); font-weight: 600;">人设计循环、Agent 自驱</td><td style="padding: 0.6rem; color: var(--rust); font-weight: 600;">系统设计师</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tech-card">
+      <h3><span class="num">IV</span> 局限性 · 何时不要用</h3>
+      <ul>
+        <li><strong>探索性 / 一次性的工作</strong>不适合 Loop——为只跑一次的任务建循环，比手做更慢</li>
+        <li><strong>规格无法明确的任务</strong>会让循环输出失控，因为没有可执行的验收标准</li>
+        <li><strong>验证比执行还贵的场景</strong>得不偿失，例如审 1000 字得读 5000 字上下文</li>
+        <li><strong>需要高密度创造力</strong>的任务（架构选型、产品决策）仍需人坐在桌前</li>
+        <li><strong>低 UV / 低频业务</strong>投入重型循环系统的 ROI 通常为负</li>
+      </ul>
+    </div>
+
+    <div class="tech-card">
+      <h3><span class="num">V</span> 落地实践提示</h3>
+      <ul>
+        <li>从<strong>单一高频且可量化</strong>的循环开始（如 PR review、日报、依赖升级）</li>
+        <li>先写 <strong>Spec / Rubric</strong>，再写执行逻辑——没有验收标准就没有循环</li>
+        <li>验证器必须<strong>独立于执行者</strong>，最好换一个模型 / 一套提示</li>
+        <li>每次循环失败都要沉淀为 <strong>Skill 更新</strong>，否则相同的错误会反复出现</li>
+        <li>给人保留 <strong>Override 闸门</strong>——能一键打断、回滚、接管的逃生通道</li>
+        <li>监控循环本身的<strong>成功率、成本、延迟</strong>，而不是单次输出</li>
+      </ul>
+    </div>
+
+    <div class="tech-card">
+      <h3><span class="num">VI</span> 参考阅读</h3>
+      <ul class="ref-list">
+        <li>Addy Osmani · <em>Loop Engineering: The Next Phase of AI-Assisted Software Development</em>（原始倡议文章）</li>
+        <li>Anthropic · <em>Building Effective Agents</em>（多 Agent 编排范式）</li>
+        <li>GitHub · <em>Spec-Kit / Issue-driven Coding</em>（规约驱动开发）</li>
+        <li>OpenAI · <em>Practices for Production AI Agents</em>（独立验证与状态管理）</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="footer">
+  <div class="footer-mark">❦ · ❦ · ❦</div>
+  <p>钟表匠合上图纸，水声在山谷里继续响着。</p>
+  <p style="margin-top: 1.2rem; opacity: 0.7;">A fable for the Loop Engineering era · 2026</p>
+</footer>
+
+<script>
+  // Fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
