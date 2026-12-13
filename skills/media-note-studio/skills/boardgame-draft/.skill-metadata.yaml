@@ -1,0 +1,37 @@
+examples:
+  - id: save-current-note
+    title:
+      zh: 将当前笔记存为草稿
+      en: Save the Current Note as a Draft
+    description:
+      zh: 沿用已选图文，标注AI，只暂存，不再反复机器验收。
+      en: Reuse approved content, apply AI disclosure and save only, with one human check.
+    prompt:
+      zh: |-
+        将当前这条已确认的桌游笔记保存到小红书草稿，使用最新已选封面和图片顺序，并按实际来源标注AI。不要发布，不要重新调研或改写。保存后让我一次确认，不要反复打开核验。
+      en: |-
+        Save the approved boardgame note in this conversation to Xiaohongshu drafts using the latest selected cover and image order. Apply AI disclosure according to the known sources. Do not publish, research or rewrite. Let me confirm once instead of reopening it for repeated checks.
+  - id: save-local-post
+    title:
+      zh: 从本地成稿保存
+      en: Save from a Local Post
+    description:
+      zh: 读取post.md和有序原图，通过当前浏览器预填并暂存。
+      en: Prepare an existing Markdown post and ordered original images in the connected browser.
+    prompt:
+      zh: |-
+        把 {{post.md路径}} 保存为小红书草稿。图片顺序：{{图片路径，按顺序列出}}。AI来源：{{哪些素材由AI生成或辅助}}。保留虚构说明，账号不明确时再问我；不发布，最终由我一次验收。
+      en: |-
+        Save {{post.md path}} as a Xiaohongshu draft. Image order: {{ordered image paths}}. AI provenance: {{which materials are generated or assisted by AI}}. Preserve fiction disclosure, ask only if the account is unclear, never publish, and let me accept the draft once.
+  - id: save-table-assets
+    title:
+      zh: 从素材表提取后暂存
+      en: Save Assets from a Table
+    description:
+      zh: 按已选记录提取封面、教学页和正文，不写回素材库。
+      en: Read selected cover, teaching page and copy from a record without changing the source table.
+    prompt:
+      zh: |-
+        从 {{素材表链接}} 提取 {{桌游名称或记录ID}} 的已选封面、教学页和帖子正文，用已确认标题保存为小红书草稿，并标注AI。已有本地原图就复用，不写表、不发布；保存后由我确认。
+      en: |-
+        Read the selected cover, teaching page and post text for {{boardgame name or record ID}} from {{source table URL}}. Save a Xiaohongshu draft with the approved title and AI disclosure. Reuse ready local originals, do not modify the table or publish, and let me confirm the save.
