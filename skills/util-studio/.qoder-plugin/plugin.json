@@ -1,0 +1,28 @@
+{
+  "name": "util-studio",
+  "displayName": "素材检索与研究工具集",
+  "version": "0.1.0",
+  "description": "Utility line for content supply: transcribe podcast and platform share links (or local A/V) to Chinese text and SRT fully offline, retrieve topic TOP-N hot posts from Xiaohongshu/Bilibili and download a note with all original images via pure curl, and run Horizontal-Vertical deep research producing a polished PDF report, and explain a technical concept to non-technical readers through an everyday fable (optional self-contained HTML page).",
+  "descriptionZh": "内容供给侧的通用工具产线：播客与平台分享链接（或本地音视频）转中文文字稿与字幕（全本地免费）、小红书/B站话题 TOP N 热帖检索与单条笔记连图下载（纯 curl）、横纵分析法深度研究产出 PDF 报告、生活小故事把技术概念讲给零基础读者（可选自包含 HTML 单页）。",
+  "author": {
+    "name": "golden"
+  },
+  "logo": "./assets/avatar.svg",
+  "keywords": [
+    "qoder-plugin",
+    "skill",
+    "转录",
+    "文字稿",
+    "热帖",
+    "检索",
+    "深度研究",
+    "横纵分析法"
+  ],
+  "category": "productivity",
+  "tags": [
+    "skill",
+    "utility",
+    "research"
+  ],
+  "skills": "./skills/"
+}
