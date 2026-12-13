@@ -1,0 +1,15 @@
+{
+  "scope": "local-user-workspace",
+  "defaultBaseUrl": "https://docs.dingtalk.com/i/nodes/nYMoO1rWx2x6DZp1I9XNXkv9J47Z3je9",
+  "tables": {
+    "catalog": "桌游标签",
+    "introduction": "桌游简介"
+  },
+  "runtimeAuthority": "用户当前目标优先；每个新表格任务实时解析表和字段，不把历史ID/列序当执行权威。无表格访问意图不访问默认库；读取不代表写入授权。旧完整快照仅维护时读schema-snapshot.json。",
+  "defaults": {
+    "collectMissingAuthenticBoxArt": true,
+    "replaceExistingBoxArt": false,
+    "mutateSchema": false,
+    "writeCreativeFields": false
+  }
+}

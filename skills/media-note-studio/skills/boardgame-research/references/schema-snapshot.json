@@ -1,0 +1,61 @@
+{
+  "scope": "local-user-workspace",
+  "defaultBaseUrl": "https://docs.dingtalk.com/i/nodes/nYMoO1rWx2x6DZp1I9XNXkv9J47Z3je9",
+  "snapshotDate": "2026-10-01",
+  "timezone": "Asia/Shanghai",
+  "runtimeAuthority": "Always re-read the actual tables, field types and configs. These IDs and orders are a historical snapshot, not permission to write or restore deleted fields. Explicit user targets take precedence. Do not send this private URL to public search.",
+  "catalog": {
+    "tableName": "桌游标签",
+    "tableIdAtSnapshot": "hERWDMS",
+    "viewIdAtSnapshot": "qvGDAH2",
+    "boxArtFieldName": "桌游盒图",
+    "fieldsInViewOrderAtSnapshot": [
+      {"name":"桌游名称","fieldId":"01ZM8y7","type":"primaryDoc"},
+      {"name":"原名","fieldId":"KDtuZqF","type":"text"},
+      {"name":"桌游盒图","fieldId":"AEs4Shi","type":"attachment"},
+      {"name":"一句话介绍","fieldId":"wpxnRoj","type":"text"},
+      {"name":"人数范围","fieldId":"uP5WZcU","type":"text"},
+      {"name":"最佳人数档","fieldId":"5RQYmI2","type":"singleSelect","optionNames":["1-2人","3-4人","5-6人","7+人"]},
+      {"name":"类型机制","fieldId":"pUzBiLo","type":"multipleSelect","optionNames":["卡牌","骰子","工人放置","身份推理","区域控制","竞速","合作","轻策","重策","猜词","派对","板块拼放","拍卖竞价","牌库构筑","手牌管理","记忆力","反应速度","语言表达"]},
+      {"name":"难度重度","fieldId":"G49PFIf","type":"singleSelect","optionNames":["新手友好","中等","烧脑重度"]},
+      {"name":"适龄","fieldId":"c5QBgTK","type":"singleSelect","optionNames":["儿童(6+)","亲子","全年龄","成人向"]},
+      {"name":"官方年龄","fieldId":"0b7add4","type":"text"},
+      {"name":"时长档","fieldId":"G9MSulE","type":"singleSelect","optionNames":["≤15min","15-30min","30-60min","60min+"]},
+      {"name":"时长明细","fieldId":"Z5jrIot","type":"text"},
+      {"name":"适用场景","fieldId":"wywcc7T","type":"multipleSelect","optionNames":["家庭聚会","朋友派对","情侣双人","宿舍","团建","独乐"]},
+      {"name":"重开率","fieldId":"JXXPaQ0","type":"singleSelect","optionNames":["高","中","低"]},
+      {"name":"重开率依据","fieldId":"vbnSNCR","type":"text"},
+      {"name":"情绪体验","fieldId":"qYOTeKK","type":"multipleSelect","optionNames":["爆笑欢乐","轻松休闲","紧张对抗","沉浸叙事","社交聊天"]},
+      {"name":"价格性价比","fieldId":"LJD02fo","type":"text"},
+      {"name":"口碑背书","fieldId":"QTtqjLs","type":"text"},
+      {"name":"数据来源","fieldId":"JbwiF2p","type":"text"},
+      {"name":"置信度","fieldId":"IVvP0v6","type":"singleSelect","optionNames":["高","中","低"]}
+    ]
+  },
+  "introduction": {
+    "tableName": "桌游简介",
+    "tableIdAtSnapshot": "4BPvYgf",
+    "viewIdAtSnapshot": "9iZpHqH",
+    "protectedCreativeFieldNames": ["教学页","生图模型","生图提示词","选定封面","帖子标题","帖子正文"],
+    "fieldsInViewOrderAtSnapshot": [
+      {"name":"桌游名称","fieldId":"sQ6TIM7","type":"text"},
+      {"name":"简介","fieldId":"BOBbSyG","type":"text"},
+      {"name":"教学页","fieldId":"aNIXw6T","type":"attachment"},
+      {"name":"生图模型","fieldId":"pM7OBOc","type":"text"},
+      {"name":"生图提示词","fieldId":"YNjwzzH","type":"text"},
+      {"name":"选定封面","fieldId":"cOn0356","type":"attachment"},
+      {"name":"帖子标题","fieldId":"GduAyas","type":"text"},
+      {"name":"帖子正文","fieldId":"v4nB2CJ","type":"text"}
+    ]
+  },
+  "defaults": {
+    "researchEdition": "Identify from supplied edition or existing box art; otherwise explicitly scope to a verified base edition.",
+    "collectMissingAuthenticBoxArt": true,
+    "replaceExistingBoxArt": false,
+    "mutateSchema": false,
+    "reorderColumns": false,
+    "writeCreativeFields": false,
+    "createMissingRecords": "Only when the user explicitly requests it.",
+    "publish": false
+  }
+}
