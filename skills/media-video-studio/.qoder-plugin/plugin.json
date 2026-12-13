@@ -1,0 +1,28 @@
+{
+  "name": "media-video-studio",
+  "displayName": "视频制作产线",
+  "version": "0.1.0",
+  "description": "Video production line for solo creators: transcribe podcasts and platform share links to Chinese text, proofread SRT subtitles for CapCut import, generate platform chapter lists, clone-voice narration synthesis for full scripts, and rough-cut existing MP4/MOV/MKV by compressing pauses and removing misspoken takes.",
+  "descriptionZh": "面向个人创作者的视频制作产线：播客与平台分享链接转中文文字稿、校对 SRT 字幕直接导入剪映、生成 B站/YouTube 章节文本、用本人复刻音色把整篇口播稿合成配音、粗剪现成 MP4/MOV/MKV（压缩停顿、剔除口误重讲与废案）。",
+  "author": {
+    "name": "golden"
+  },
+  "logo": "./assets/avatar.svg",
+  "keywords": [
+    "qoder-plugin",
+    "skill",
+    "视频",
+    "音频",
+    "转录",
+    "字幕",
+    "配音",
+    "粗剪"
+  ],
+  "category": "productivity",
+  "tags": [
+    "skill",
+    "media",
+    "video-production"
+  ],
+  "skills": "./skills/"
+}
