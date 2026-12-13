@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# 一行命令：贴链接 → 文字稿。用法见 transcribe.py -h
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+export PATH="$HOME/.local/bin:$PATH"
+export HF_ENDPOINT="${HF_ENDPOINT:-https://hf-mirror.com}"
+
+# 两个引擎各有一套依赖，按 --engine 选解释器；默认走带中文标点的 funasr
+ENGINE=funasr
+EXPLICIT=0
+PREV=""
+for ARG in "$@"; do
+  if [ "$PREV" = "--engine" ]; then ENGINE="$ARG"; EXPLICIT=1; fi
+  case "$ARG" in --engine=*) ENGINE="${ARG#--engine=}"; EXPLICIT=1 ;; esac
+  PREV="$ARG"
+done
+
+case "$ENGINE" in
+  funasr) VENV=".venv-funasr" ;;
+  *) VENV=".venv" ;;
+esac
+PY="$DIR/$VENV/bin/python"
+if [ ! -x "$PY" ]; then
+  # 默认通路缺环境时退回老通路，别让整套工具不可用；显式指定的不擅自换
+  FALLBACK="$DIR/.venv/bin/python"
+  if [ "$EXPLICIT" = 0 ] && [ -x "$FALLBACK" ]; then
+    echo "[提示] 缺少 .venv-funasr，退回 faster-whisper；补齐见 SKILL.md「重建环境」" >&2
+    exec "$FALLBACK" "$DIR/transcribe.py" "$@"
+  fi
+  echo "缺少 $VENV 环境，按 SKILL.md「重建环境」重建" >&2
+  exit 1
+fi
+exec "$PY" "$DIR/transcribe.py" "$@"
