@@ -1,0 +1,28 @@
+{
+  "name": "media-note-studio",
+  "displayName": "图文笔记产线",
+  "version": "0.1.0",
+  "description": "Illustrated-note production line for solo creators: turn board game box photos into mechanism-joke posts, verified rule facts and 3:4 teaching cards with catalog archiving, redraw badminton technique references into unified coach-handwritten note pages, and adapt scripts or articles into rough pen-sketch black-and-white multi-panel comic sets with deterministic typesetting; also prefill an approved board game post into Xiaohongshu drafts through the connected browser without publishing, and ship the cross-line human-core skill that strips AI-flavored writing.",
+  "descriptionZh": "面向个人创作者的图文笔记产线：桌游素材→机制梗图文、规则核验、3:4 封面与教学卡并归档入表；羽毛球动作底图→统一风格教练手绘笔记单页；口播稿/文章→粗糙钢笔速写风黑白多格漫画成套（AI 线稿 + 确定性 SVG 排字）；把已确认的桌游图文经连接的浏览器预填进小红书草稿（只存草稿、不发布）；另含跨产线通用件 human-core 去 AI 味润色与有人味写作。",
+  "author": {
+    "name": "golden"
+  },
+  "logo": "./assets/avatar.svg",
+  "keywords": [
+    "qoder-plugin",
+    "skill",
+    "图文",
+    "桌游",
+    "羽毛球",
+    "漫画",
+    "小红书",
+    "去AI味"
+  ],
+  "category": "productivity",
+  "tags": [
+    "skill",
+    "media",
+    "note-production"
+  ],
+  "skills": "./skills/"
+}
