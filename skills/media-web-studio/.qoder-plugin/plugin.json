@@ -1,0 +1,26 @@
+{
+  "name": "media-web-studio",
+  "displayName": "网页制作产线",
+  "version": "0.1.0",
+  "description": "Web page production line for solo creators: make UI/UX design decisions with direction exploration, multi-version side-by-side HTML comparisons and real-screenshot reviews, turn content into self-contained HTML deliverables (reports, decks, cards, posters, dashboards), and batch-create/delete files in GitHub repos through an authenticated browser when local push paths are blocked, and design or debug interface motion (transitions, overlays, one-take scroll stories) with a script-based motion audit.",
+  "descriptionZh": "面向个人创作者的网页制作产线：用设计方向探索、多版同屏对比页与真实截图评审完成 UI/UX 设计判断；把内容做成自包含 HTML 交付物（报告/deck/社交卡片/海报/仪表盘）；在本地 HTTP 或 gh CLI 不可用时，借浏览器登录态在 GitHub 仓库批量创建/删除文件；设计、实现并排查界面动效（转场、弹层、一镜到底滚动），附脚本体检与逐帧截图核查。",
+  "author": {
+    "name": "golden"
+  },
+  "logo": "./assets/avatar.svg",
+  "keywords": [
+    "qoder-plugin",
+    "skill",
+    "网页",
+    "UI设计",
+    "HTML报告",
+    "GitHub上传"
+  ],
+  "category": "productivity",
+  "tags": [
+    "skill",
+    "media",
+    "web-production"
+  ],
+  "skills": "./skills/"
+}
