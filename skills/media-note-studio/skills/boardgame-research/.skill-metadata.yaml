@@ -1,0 +1,67 @@
+examples:
+  - id: research-and-catalog
+    title:
+      zh: 调研并入库
+      en: Research and catalog
+    description:
+      zh: 核验玩法与基础信息，补全两表资料，并为缺图记录补充真实高清盒图。
+      en: Verify a game, update both catalog tables, and fill missing authentic high-resolution box art.
+    prompt:
+      zh: |-
+        调研桌游《{{桌游名称}}》，写入已配置的桌游素材库。
+        先实时读取表结构并排查同款和别名；已有记录按授权资料范围更新，确认没有时新增缺失记录。
+        补充标签、规则简介和缺失的官方高清盒图，保留已有图片及帖子、封面、教学页。
+        标明版本、来源和推荐判断，写后独立回读核验。
+      en: |-
+        Research {{boardgame}} and save it to the configured boardgame catalog.
+        Read the live schema and resolve existing names and aliases; update research fields in existing records and create missing records only after confirming absence.
+        Fill tags, the factual introduction and missing official high-resolution box art. Preserve existing images, posts, covers and teaching pages.
+        State edition, evidence and editorial judgments, then independently verify all writes.
+  - id: update-specified-base
+    title:
+      zh: 更新指定表格
+      en: Update a specified table
+    description:
+      zh: 使用本轮指定的表格和当前字段，不套用默认库的 ID。
+      en: Use the supplied table and its live fields rather than IDs from the default catalog.
+    prompt:
+      zh: |-
+        调研《{{桌游名称及版本}}》，将结果补全到 {{钉钉表格链接}}。
+        只补已有记录的空资料字段和缺失盒图，不覆盖已有值，不新增字段或记录。
+        不确定的事实和无法映射的标签单独说明。
+      en: |-
+        Research {{boardgame and edition}} and complete the existing records at {{DingTalk table URL}}.
+        Fill only empty research fields and missing box art. Do not overwrite values or create fields or records.
+        Report uncertain facts and tags that cannot be mapped safely.
+  - id: research-without-writing
+    title:
+      zh: 先调研不写表
+      en: Research without writing
+    description:
+      zh: 先提供核验资料与拟更新清单，不执行写入或上传。
+      en: Prepare verified findings and a proposed change list without updating or uploading.
+    prompt:
+      zh: |-
+        先调研《{{桌游名称}}》，暂时不要写表。
+        核验基础参数、一个回合、关键规则与版本差异，并找一张缺失时可用的官方高清盒图。
+        给出资料来源、待确认项及拟写入字段，不生成创意封面或帖子。
+      en: |-
+        Research {{boardgame}} without writing to the table yet.
+        Verify core parameters, a full turn, key rules and edition differences, and find an official high-resolution box image if needed.
+        Return sources, uncertainties and proposed fields. Do not generate creative covers or posts.
+  - id: fill-authentic-box-art
+    title:
+      zh: 只补真实盒图
+      en: Fill authentic box art only
+    description:
+      zh: 只补标签表缺失的真实高清盒图，不重写简介或覆盖现有图片。
+      en: Fill missing authentic box art in the catalog without rewriting text or replacing existing images.
+    prompt:
+      zh: |-
+        给已配置素材库中的《{{桌游名称及版本}}》补充官方高清桌游盒图。
+        先核对目标记录与已有附件；已有盒图则保留并停止上传。
+        仅为缺图记录上传正确版本的原始图片，在数据来源中补记来源与尺寸，并回读校验 SHA256。
+      en: |-
+        Fill official high-resolution box art for {{boardgame and edition}} in the configured catalog.
+        Check the record and existing attachments first; preserve existing box art and do not upload duplicates.
+        Upload an original image of the correct edition only when missing, append provenance and dimensions to the source field, and verify its SHA256 after read-back.
