@@ -1,0 +1,89 @@
+{
+  "skill_name": "human-core",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "帮我改写下面这段话，去掉 AI 味，让它读起来像真人写的：\n\n随着人工智能技术的不断发展和深入应用，越来越多的行业开始积极拥抱这一变革性技术。首先，AI 赋能显著提升了生产效率，为企业发展注入了强劲动力。其次，智能化转型有助于降低运营成本，实现资源的优化配置。再次，AI 技术的广泛应用还推动了商业模式的创新与升级。综上所述，人工智能正在深刻改变着各行各业的发展格局，其影响之深远不可估量。",
+      "expected_output": "改写后的文本应去除 AI 典型模式，读起来像人写的",
+      "expectations": [
+        "不包含「随着……的不断发展」开头",
+        "不包含「首先」「其次」「再次」的顺序标记结构",
+        "不包含「综上所述」或「总而言之」",
+        "不包含「赋能」「格局」「变革性」「深远」等 AI 高频词",
+        "句子长短有变化，不是每句话都差不多长",
+        "保留了原文的核心信息（AI提升效率、降低成本、推动创新）"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Please rewrite the following paragraph to remove AI writing patterns and make it sound like a real person wrote it:\n\nThe new platform serves as a testament to the company's unwavering commitment to innovation. By delving into the intricacies of user behavior, the team has crafted a robust and seamless experience that leverages cutting-edge technology. Moreover, the platform showcases a vibrant tapestry of features — underscoring its pivotal role in the evolving digital landscape. Industry experts believe this will foster unprecedented growth, highlighting the transformative power of strategic vision.",
+      "expected_output": "Rewritten text with AI patterns removed, sounding natural and human",
+      "expectations": [
+        "Does not contain 'testament', 'delving', 'tapestry', 'landscape', 'pivotal', 'leverages', or 'showcases'",
+        "Does not contain 'moreover' or 'furthermore' as sentence openers",
+        "Does not contain em dashes used for dramatic effect",
+        "Does not contain vague attribution like 'industry experts believe'",
+        "Contains specific, concrete language instead of vague promotional words",
+        "Varies sentence length — not all sentences are the same length"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "下面这段文字 AI 味太重了，帮我用人话重写一遍：\n\n教育不是简单的知识灌输，而是心灵的启迪与成长。这不仅仅是教师的责任，更是全社会的使命。从课堂教学到社会实践，从知识传授到人格培养，无不体现了教育的博大精深与源远流长。我们不仅要与时俱进，更要不忘初心，在传承中创新，在创新中发展。教育事业任重道远，但我们有理由相信，在全社会的共同努力下，必将迎来更加辉煌的明天。",
+      "expected_output": "改写后应去除否定式排比、成语堆砌、强行积极结尾，读起来像真人观点",
+      "expectations": [
+        "不包含「不是……而是……」或「不仅……更是……」的否定式排比结构",
+        "不包含「从……到……从……到……」的虚假范围结构",
+        "不包含「博大精深」「源远流长」「与时俱进」「任重道远」等 AI 滥用的成语",
+        "不以强行积极的「辉煌的明天」式结尾",
+        "有个人观点或具体细节，而不是空泛的宣言",
+        "保留了对教育话题的核心讨论"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Rewrite this to sound human:\n\nHere's the thing: building a startup is hard. Not because the market is crowded. Because people are unpredictable. Let that sink in. The uncomfortable truth is that most founders don't fail because of bad ideas — they fail because they can't navigate the complex landscape of human dynamics. What if I told you the best teams don't optimize for productivity? Here's what I mean: they optimize for trust. Think about it. At its core, this is genuinely the deepest problem in entrepreneurship. Full stop.",
+      "expected_output": "Rewritten text with throat-clearing, binary contrasts, emphasis crutches, and rhetorical setups removed",
+      "expectations": [
+        "Does not start with 'Here's the thing'",
+        "Does not contain 'Let that sink in' or 'Full stop' or 'Think about it'",
+        "Does not contain 'Not because X. Because Y' binary contrast structure",
+        "Does not contain 'What if I told you' rhetorical setup",
+        "Does not contain 'At its core' or 'The uncomfortable truth is'",
+        "Makes the core points directly without rhetorical scaffolding"
+      ],
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "这是一段产品介绍，AI 味道太浓了，请帮我改得更自然、更有人味：\n\n好的！这是一个非常好的问题！关于我们的新产品，我来为您详细分析一下。此外，值得注意的是，该产品采用了开创性的技术架构，旨在为用户提供无与伦比的体验。它不仅具备强大的数据处理能力，而且拥有直观、流畅的操作界面，更重要的是，它将彻底改变您的工作方式。尽管面临市场竞争的挑战，但凭借其卓越的性能和创新的设计理念，我们有理由相信，这款产品必将在行业内占据举足轻重的地位。希望以上内容对您有所帮助！如果您还有其他问题，请随时告诉我！",
+      "expected_output": "改写后去除聊天机器人痕迹、AI高频词、公式化结构，像产品经理在聊天时说的人话",
+      "expectations": [
+        "不包含「好的！」「非常好的问题」等聊天机器人谄媚语",
+        "不包含「希望对您有帮助」「请随时告诉我」等 AI 交互痕迹",
+        "不包含「开创性的」「无与伦比」「举足轻重」「卓越的」等 AI 高频词",
+        "不包含「不仅……而且……更重要的是」三层递进结构",
+        "不以「尽管面临挑战……但……必将」的公式化乐观结尾",
+        "改写后的产品介绍包含具体的功能或特性描述，而非空洞的形容词"
+      ],
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "用人话帮我写一篇短文，主题是「AI 对软件开发的影响」，大概 200-300 字，不要写得像 AI，要有个人观点和真实感受。",
+      "expected_output": "一篇从零写的有人味的短文，关于 AI 对开发的影响，有明确的个人立场和具体细节",
+      "expectations": [
+        "不以「随着……的发展」或「在当今社会」等 AI 式宏大背景开头",
+        "不使用「首先/其次/最后」或「综上所述/总而言之」等八股结构",
+        "不包含「赋能」「至关重要」「不可或缺」「格局」等 AI 高频词",
+        "包含第一人称「我」或具体的个人经历、感受、观点",
+        "段落长度不对称——不是每段都差不多长",
+        "不以强行积极的鸡汤式结尾收尾（如「让我们拭目以待」「未来可期」）"
+      ],
+      "files": []
+    }
+  ]
+}
