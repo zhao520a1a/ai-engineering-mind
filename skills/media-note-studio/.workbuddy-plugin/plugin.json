@@ -1,0 +1,32 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "media-note-studio",
+  "version": "0.1.0",
+  "description": "Illustrated-note production line: board game box art to joke posts, verified rules and teaching cards, badminton coach-handwritten notes, rough pen-sketch comics, and draft-only Xiaohongshu prefill.",
+  "author": {
+    "name": "golden"
+  },
+  "keywords": [
+    "图文",
+    "桌游",
+    "羽毛球",
+    "漫画",
+    "小红书",
+    "去AI味"
+  ],
+  "extensions": {
+    "ai.workbuddy": {
+      "schemaVersion": "1.0.0",
+      "display": {
+        "displayName": {
+          "zh": "图文笔记产线",
+          "en": "Media Note Studio"
+        },
+        "description": {
+          "zh": "面向个人创作者的图文笔记产线：桌游素材→机制梗图文、规则核验、3:4 封面与教学卡并归档入表；羽毛球动作底图→统一风格教练手绘笔记单页；口播稿/文章→粗糙钢笔速写风黑白多格漫画成套；把已确认的桌游图文经浏览器预填进小红书草稿（只存草稿、不发布）；另含跨产线通用件 human-core 去 AI 味润色与有人味写作。",
+          "en": "Illustrated-note production line for solo creators: turn board game box photos into mechanism-joke posts, verified rule facts and 3:4 teaching cards; redraw badminton references into unified coach-handwritten notes; adapt scripts into rough pen-sketch black-and-white comic sets; prefill approved posts into Xiaohongshu drafts (draft only, never publish); plus the cross-line human-core skill that strips AI-flavored writing."
+        }
+      }
+    }
+  }
+}

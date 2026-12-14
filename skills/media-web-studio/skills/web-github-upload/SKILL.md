@@ -2,6 +2,7 @@
 name: web-github-upload
 description: 通过浏览器 JavaScript 注入在 GitHub 仓库中批量创建/删除文件。适用于本地 HTTP 被安全策略拦截、gh CLI 不可用、只能借助浏览器登录态操作的场景。
 version: 1.0.0
+agent_created: true
 ---
 
 # GitHub 浏览器代理文件上传

@@ -1,6 +1,7 @@
 ---
 name: media-subtitle-proofread
 description: 把本地音视频文件变成可直接导入剪映的校对过的 SRT 字幕：转录出带时间轴字幕和文字稿，两级修正语音识别错字（确定的直接改、拿不准的列编号清单等用户拍板），最后给剪映导入指引。当用户说「给这个视频/音频配字幕」「转成字幕导入剪映」「字幕和原视频匹配」「校对转录稿/字幕错字」「srt 里有错别字帮我改」时使用；即使用户只说「转字幕」，只要终点是进剪辑软件也应触发。只要文字稿不需要字幕校对时归 media-transcriber；粗剪视频归 video-editor。
+agent_created: true
 ---
 
 # 字幕校对入剪映
@@ -14,11 +15,13 @@ description: 把本地音视频文件变成可直接导入剪映的校对过的 
 ### 1. 转录
 
 - 先用 `ffprobe -show_entries format=duration` 查时长，据此估算耗时并告知用户（medium 模型 CPU 上约等于音频时长）。
-- 调用 media-transcriber，`--out` 指定为**源文件同目录**，产物与视频同处一地方便导入：
+- 调用 `media-transcriber` 技能（同一技能库内按实际加载名调用），`--out` 指定为**源文件同目录**，产物与视频同处一地方便导入。该技能通过其 `<skill_dir>/transcribe` 入口执行：
 
 ```bash
-~/Documents/Obsidian/ai-engineering-mind/skills/util-studio/skills/media-transcriber/transcribe "<音视频路径>" --out "<源文件目录>"
+<media-transcriber 的 skill_dir>/transcribe "<音视频路径>" --out "<源文件目录>"
 ```
+
+若 `media-transcriber` 不可用，先告知用户该技能未安装，不用硬编码的路径猜测。
 
 - 超过 2 分钟的音频用后台运行，结束后读 `.srt` 全文检查质量。
 

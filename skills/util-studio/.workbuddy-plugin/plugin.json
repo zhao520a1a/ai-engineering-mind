@@ -1,0 +1,32 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "util-studio",
+  "version": "0.1.0",
+  "description": "Utility line for content supply: local podcast/link transcription, Xiaohongshu and Bilibili topic hot-post retrieval, horizontal-vertical deep research to PDF, and explaining technical concepts through everyday fables.",
+  "author": {
+    "name": "golden"
+  },
+  "keywords": [
+    "转录",
+    "文字稿",
+    "热帖",
+    "检索",
+    "深度研究",
+    "横纵分析法"
+  ],
+  "extensions": {
+    "ai.workbuddy": {
+      "schemaVersion": "1.0.0",
+      "display": {
+        "displayName": {
+          "zh": "素材检索与研究工具集",
+          "en": "Util Studio"
+        },
+        "description": {
+          "zh": "内容供给侧的通用工具产线：播客与平台分享链接（或本地音视频）转中文文字稿与字幕（全本地免费）、小红书/B站话题 TOP N 热帖检索与单条笔记连图下载、横纵分析法深度研究产出 PDF 报告、生活小故事把技术概念讲给零基础读者。",
+          "en": "Utility line for content supply: fully local podcast and share-link transcription to Chinese text and SRT, Xiaohongshu/Bilibili topic TOP-N hot-post retrieval with note downloads, horizontal-vertical deep research to polished PDF reports, and everyday fables that explain technical concepts to beginners."
+        }
+      }
+    }
+  }
+}

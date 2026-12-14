@@ -5,6 +5,7 @@ license: MIT
 compatibility: Oil UI 的配套动效 Skill，开源版与 Pro 都可用；脚本需 Node.js 22+，动效检查另需本机 Chrome、Chromium 或 Edge；不需要 Key。
 metadata:
   version: "0.35.1"
+agent_created: true
 ---
 
 # oil-motion-effect

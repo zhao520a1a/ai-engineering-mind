@@ -2,6 +2,7 @@
 name: hot-topic-top-posts
 description: 小红书与B站内容检索+下载。①话题 TOP N 热帖检索（B站零依赖公开接口0.9s，小红书走已登录浏览器）；②小红书单条笔记下载（正文+全部原图，纯curl零依赖0.9s）。当用户说"小红书TOP5"、"B站最火的"、"某话题热帖"、"点赞最高的视频/笔记"、"爆款笔记"、"热门内容检索"、"找爆款"、"话题TOP"、"下载这条笔记"、"抓取小红书"、"保存笔记图片"、"小红书链接"时触发。
 version: 2.0.0
+agent_created: true
 ---
 
 # 小红书与B站内容检索 + 下载
@@ -84,12 +85,17 @@ python3 {skill_dir}/scripts/bili_top.py <关键词> [选项]
 
 步骤 2 的 js 路径：`{skill_dir}/scripts/xhs_top.js`，用 Read 取全文后整体注入。
 
-### 宿主适配
+### 宿主适配（分宿主讨论，按当前实际环境选用）
 
-| 宿主 | JS 注入方式 | 状态 |
-|---|---|---|
-| QoderWork | `qw_mcp_call` lazy-load 调 `builtin_browser`：`tabs_create_mcp` / `navigate(tabId, url)` / `javascript_tool(tabId, text)` / `tabs_close_mcp(tabId)` | 可用（本技能原始实现口径） |
-| Qoder | 外部 Chrome 连接器 `user-browser-use` 的 `evaluate_script` | 不可用：任何函数（含 `throw`）恒返回 `{}`，改用 `filePath` 落盘仍是 `{}`；同宿主内建浏览器 `browser-use.evaluate_script` 正常，但没有小红书登录态，搜索结果 0 条 |
+各宿主的浏览器 JS 注入能力与登录态差异较大，无法用一种说法覆盖全部；下面按宿主分别列出，只采用与当前环境相符的做法，不混用参数名。切换宿主时先查该浏览器工具当前暴露的真实 schema。
+
+**通用前置**：走路径 B 前确认标签已登录小红书；未登录把页面交给用户登录一次，不自行填账号密码、不绕过人机验证。先做步骤 0 的最小探针（读 `document.title`），拿不到真实返回值就判 JS 注入不可用并停止。
+
+- **WorkBuddy**：用其浏览器控制能力（如内置浏览器技能）建标签、导航、注入 `xhs_top.js` 全文与各步调用、取回返回值、关闭标签。内置浏览器默认不带小红书登录态，须先让用户登录一次。注入工具的参数名以该技能当前 schema 为准。
+- **QoderWork**：`qw_mcp_call` lazy-load 调 `builtin_browser`：`tabs_create_mcp` / `navigate(tabId, url)` / `javascript_tool(tabId, text)` / `tabs_close_mcp(tabId)`；`javascript_tool` 参数名为 `text` 且每次都要传 `tabId`。这是本技能原始实现口径。
+- **Qoder（外部 Chrome 连接器）**：`user-browser-use` 的 `evaluate_script` 实测不可用——任何函数（含 `throw`）恒返回 `{}`，改用 `filePath` 落盘仍是 `{}`。同宿主内建浏览器 `browser-use.evaluate_script` 正常，但没有小红书登录态，搜索结果 0 条。
+
+**都不满足时**：B站口径走路径 A、已有分享链接走路径 C，向用户说明当前宿主跑不了路径 B。任何情况下都不用截图或无障碍树凑点赞/收藏数值——两者都取不到这两个数值。
 
 ---
 
@@ -126,7 +132,7 @@ markdown 表格：序号、标题、作者、点赞、收藏、链接。
 
 1. **步骤 3 必须在步骤 4 之前**——切类型会重置排序。
 2. **步骤 4 和 5 不可合并**——面板 DOM 要隔一次调用才渲染出选项。
-3. **JS 注入的入参 schema 因宿主而异**——QoderWork 的 `javascript_tool` 参数名是 `text` 且每次都要传 `tabId`；换宿主先查该工具真实 schema，别照抄参数名。
+3. **JS 注入的入参 schema 因宿主而异**——调用前先查当前宿主浏览器工具真实 schema，按「宿主适配」小节对应分支取参数名，不跨宿主照抄（如 QoderWork 的 `text`/`tabId` 不适用于其他宿主）。
 4. **不逐条进详情页补数据**——搜索结果已含点赞+收藏。
 5. **有分享链接走路径 C**，不走浏览器。
 6. **xsec_token 过期时**：让用户重新复制分享链接，不要尝试绕过。

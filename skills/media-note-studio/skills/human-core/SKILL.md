@@ -19,6 +19,7 @@ allowed-tools:
 metadata:
   trigger: 写作、编辑、审阅文本以去除AI痕迹、让文字更像人写的；或从零写出有人味的文章
 name_zh: 去AI味
+agent_created: true
 ---
 
 # HumanCore

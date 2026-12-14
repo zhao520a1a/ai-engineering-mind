@@ -2,6 +2,7 @@
 name: skill-refiner
 version: 0.2.0
 description: 审查、精简和重构已有 Skill。当用户说“审查 skill”“检查技能质量”“优化 skill”“精炼 skill”“合并重复技能”或“refine skill”时使用。先调研，再展示 diff 与理由，确认后修改并验证；仅要求审查时不修改。不用于从零创建 Skill、普通代码审查或批量启停管理。
+agent_created: true
 ---
 
 # Skill Refiner

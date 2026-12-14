@@ -1,0 +1,31 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "media-web-studio",
+  "version": "0.1.0",
+  "description": "Web page production line: UI/UX design decisions and reviews, self-contained HTML deliverables, browser-assisted GitHub file operations, and interface motion design and debugging.",
+  "author": {
+    "name": "golden"
+  },
+  "keywords": [
+    "网页",
+    "UI设计",
+    "HTML报告",
+    "动效",
+    "GitHub上传"
+  ],
+  "extensions": {
+    "ai.workbuddy": {
+      "schemaVersion": "1.0.0",
+      "display": {
+        "displayName": {
+          "zh": "网页制作产线",
+          "en": "Media Web Studio"
+        },
+        "description": {
+          "zh": "面向个人创作者的网页制作产线：用设计方向探索、多版同屏对比页与真实截图评审完成 UI/UX 设计判断；把内容做成自包含 HTML 交付物（报告/deck/社交卡片/海报/仪表盘）；借浏览器登录态在 GitHub 仓库批量创建/删除文件；设计、实现并排查界面动效，附脚本体检与逐帧截图核查。",
+          "en": "Web page production line for solo creators: UI/UX design decisions with direction exploration, side-by-side comparisons and real-screenshot reviews; self-contained HTML deliverables (reports, decks, cards, posters, dashboards); browser-assisted batch file operations in GitHub repos; and interface motion design, implementation and debugging with script audits and frame-by-frame checks."
+        }
+      }
+    }
+  }
+}

@@ -3,6 +3,7 @@ name: html-doc
 version: 0.3.0
 description: 生成有设计感、避免 AI 套皮的自包含 HTML 页面。覆盖：报告/文档、演示稿/Deck、社交卡片、海报、Web 原型与仪表盘。触发词："生成报告"、"做 HTML"、"PPT"、"deck"、"小红书卡片"、"海报"、"着陆页"、"仪表盘"、"看板"、"线框图"等。技术栈 Tailwind CSS CDN + Google Fonts + Vue 3 + Chart.js，可本地直接打开。
 name_zh: HTML 报告生成器
+agent_created: true
 ---
 
 # HTML 报告生成器

@@ -10,6 +10,7 @@ argument-hint-en: <boardgame> [edition] [table URL] [research only | create if m
 argument-hint-zh: <桌游名称> [版本] [表格链接] [只调研／没有则新增]
 user-invocable: true
 version: 1.2.0
+agent_created: true
 ---
 
 # 桌游调研
@@ -18,8 +19,8 @@ version: 1.2.0
 
 | 请求 | 加载与执行 |
 |---|---|
-| 只调研、不写表 | [research-evidence.md](references/research-evidence.md)；无表格需求不加载DWS，已有同版资料先复用 |
-| 调研并入库 | 调用当前宿主 `dingtalk-aitable`，读 [writeback.md](references/writeback.md) 与 [field-mapping.md](references/field-mapping.md)；研究时读证据规范，缺图时先读 [box-art.md](references/box-art.md) 准备原图，之后才受控写入 |
+| 只调研、不写表 | [research-evidence.md](references/research-evidence.md)；无表格需求不加载钉钉表格能力，已有同版资料先复用 |
+| 调研并入库 | 调用当前宿主已配置的外部表格读写能力（如钉钉 AI 表格；由宿主提供或需用户预先授权配置），读 [writeback.md](references/writeback.md) 与 [field-mapping.md](references/field-mapping.md)；研究时读证据规范，缺图时先读 [box-art.md](references/box-art.md) 准备原图，之后才受控写入。表格能力未配置或返回“需要授权”时停止重试、告知用户先完成连接配置 |
 | 只补真实盒图 | 读写入规范，先查目标附件；已有且未授权更换即停止，无须重查整套规则。缺图才读 [box-art.md](references/box-art.md) |
 | 续作／已有本地资料 | [handoff.md](references/handoff.md)，仅补缺项；重新确认当前表状态，不重复已完成写入 |
 | 程序算尺寸、哈希、回下载比对，或跑字段格式门禁 | [local-tools.md](references/local-tools.md)，只执行脚本，不读脚本实现 |

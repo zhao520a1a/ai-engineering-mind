@@ -10,6 +10,7 @@ argument-hint-en: <game or approved asset> <create | archive | publish package>
 argument-hint-zh: <桌游或已确认成品> <创作／归档／发布包>
 user-invocable: true
 version: 1.3.0
+agent_created: true
 ---
 
 # 桌游图文：先路由，只做当前一步
@@ -28,13 +29,13 @@ version: 1.3.0
 | 简介最小清理／与标签表对齐格式 | [intro-clean.md](references/intro-clean.md) |
 | 短梗改写／为已选短梗只起标题 | [note.md](references/note.md)；只起标题仅读标题小节，默认3个，不改正文、不顺带全文 |
 | 仅本地发布包 | [publish.md](references/publish.md)，不预填或发布 |
-| 仅存草稿／预填 | 按宿主实际命名空间调用 `boardgame-draft`，不先跑完整发布包核验 |
+| 仅存草稿／预填 | 调用 `boardgame-draft` 技能（同一技能库内按实际加载名调用），不先跑完整发布包核验 |
 
 草稿分支继承已确认素材、仍有效核验及未决项，只检查当前编辑器提示；保留AI标注和最终人工验收，不把未决项当通过，不扩大最终发布权限。按实际加载名调用，不使用Obsidian相对链接；其他分支仍完整执行相应验收。
 
 ## 按需依赖与验收
 
-- **真的读写表格**才调用当前宿主 `dingtalk-aitable`，再读 [table-io.md](references/table-io.md)。同任务已加载且无变化就复用，不给每个研究Agent复制长契约。宿主强制的能力检查照常遵守。
+- **真的读写表格**才调用当前宿主已配置的外部表格读写能力（如钉钉 AI 表格；由宿主提供或需用户预先授权配置），再读 [table-io.md](references/table-io.md)。同任务已加载且无变化就复用，不给每个研究Agent复制长契约。表格能力未配置或返回“需要授权”时停止重试、告知用户先完成连接配置，不猜测替代接口。
 - **已有资料或跨环节续作且定位不完整**读 [handoff.md](references/handoff.md)；路径、版本与验收记录已明确时直接复用。同版本规则和图片可复用，新游戏或实质歧义重新核验；不替代live字段、写前复查及写后回读。
 - **渲染**读 [local-tools.md](references/local-tools.md)，执行而非阅读脚本正文；纯教学归档不读渲染说明。失败停止对应环节，仍须Read最终图片。仅已请求浏览器导出按钮时读 [canvas-export.md](references/canvas-export.md)，静态截图不加载。
 - **仅遇跨组织拒绝**读 [dingtalk-cross-org.md](references/dingtalk-cross-org.md)，不猜身份、读凭据或改全局配置。

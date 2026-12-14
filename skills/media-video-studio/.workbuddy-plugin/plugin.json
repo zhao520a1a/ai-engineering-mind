@@ -1,0 +1,31 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "media-video-studio",
+  "version": "0.1.0",
+  "description": "Video production line: SRT subtitle proofreading for CapCut, platform chapter lists, and clone-voice narration synthesis for full scripts.",
+  "author": {
+    "name": "golden"
+  },
+  "keywords": [
+    "视频",
+    "音频",
+    "字幕",
+    "章节",
+    "配音"
+  ],
+  "extensions": {
+    "ai.workbuddy": {
+      "schemaVersion": "1.0.0",
+      "display": {
+        "displayName": {
+          "zh": "视频制作产线",
+          "en": "Media Video Studio"
+        },
+        "description": {
+          "zh": "面向个人创作者的视频制作产线：校对 SRT 字幕直接导入剪映、生成 B站/YouTube 章节文本、用本人复刻音色把整篇口播稿合成配音。转录能力与播客链接转写由 util-studio 的 media-transcriber 提供。",
+          "en": "Video production line for solo creators: proofread SRT subtitles for CapCut import, generate Bilibili/YouTube chapter lists, and synthesize full scripts with a cloned voice. Transcription is provided by media-transcriber in util-studio."
+        }
+      }
+    }
+  }
+}

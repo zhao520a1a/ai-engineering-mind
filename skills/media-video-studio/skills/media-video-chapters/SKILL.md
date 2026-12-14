@@ -1,6 +1,7 @@
 ---
 name: media-video-chapters
 description: 从视频、音频或现成 SRT 字幕生成可直接粘贴到 B站/YouTube 等平台的章节文本（每行「HH:MM:SS 章节标题」）。当用户说「给视频加章节」「生成B站章节」「chapters」「按内容分时间段」「投稿要填章节」，或给出视频/字幕文件要求划分章节时使用；即便用户只说「帮我分一下这个视频的结构」，只要产出是带时间戳的章节列表也应触发。只要转录文字稿归 media-transcriber；校对字幕导入剪映归 media-subtitle-proofread；粗剪视频归 video-editor。
+agent_created: true
 ---
 
 # 视频章节生成
@@ -15,11 +16,13 @@ description: 从视频、音频或现成 SRT 字幕生成可直接粘贴到 B站
 
 1. 用户直接给了 `.srt` → 读全文。
 2. 用户给的是视频/音频 → 先查同目录有没有同名或近名的 `.srt`（视频常和字幕放在一起，直接复用可省掉整段转录时间）。
-3. 都没有 → 调 media-transcriber 转录（产物落在源文件同目录）：
+3. 都没有 → 调用 `media-transcriber` 技能转录（同一技能库内按实际加载名调用，产物落在源文件同目录）：
 
 ```bash
-~/Documents/Obsidian/ai-engineering-mind/skills/util-studio/skills/media-transcriber/transcribe "<音视频路径>" --out "<源文件目录>"
+<media-transcriber 的 skill_dir>/transcribe "<音视频路径>" --out "<源文件目录>"
 ```
+
+若 `media-transcriber` 不可用，先告知用户该技能未安装，不用硬编码的路径猜测。
 
 超过 2 分钟的音频用后台运行。转录完成后告知用户字幕未经校对，章节标题以语义为准、个别错字不影响划分。
 

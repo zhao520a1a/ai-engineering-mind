@@ -1,6 +1,7 @@
 ---
 name: media-voiceover
 description: 用自己的复刻音色把整篇口播稿一次性合成成可直接进剪辑软件的配音（mp3/wav），含参考干声切取、官方约束体检、音色创建与复用、长稿分段拼接、响度归一。当用户说「用我的声音念这段稿」「给这个视频/课件配音」「把我的声音克隆一个用来读口播稿」「录播课的旁白」「文字转我声音的音频」时使用；即便用户只给了一篇稿子加一句「配音用我的声音」，只要终点是一段成品旁白也应触发。不用于转录提取文字稿（归 media-transcriber）、字幕校对入剪映（归 media-subtitle-proofread）、视频章节（归 media-video-chapters）；不做本地离线合成，需要百炼 Key 与网络。
+agent_created: true
 ---
 
 # 文稿转本人配音
@@ -11,8 +12,10 @@ description: 用自己的复刻音色把整篇口播稿一次性合成成可直�
 
 `cosy.py`（主 CLI，仅依赖标准库 + ffmpeg）、`test_cosy.py`（离线自证套，20 项断言）与本文件同级。
 
+下文 `<skill_dir>` 指本技能所在目录（本 SKILL.md 的父目录）的实际绝对路径；宿主不展开该占位符时用本文件实际位置代入，不写死任何用户目录。
+
 ```bash
-python3 ~/Documents/Obsidian/ai-engineering-mind/skills/media-video-studio/skills/media-voiceover/cosy.py <子命令> ...
+python3 <skill_dir>/cosy.py <子命令> ...
 ```
 
 凭据与音色状态都不写在技能目录里，避免换目录跑就找不到：
@@ -89,7 +92,7 @@ python3 .../cosy.py say --file 稿.txt -o 配音.mp3
 改动 `cosy.py` 后跑离线套，桩替身覆盖 create/say 全路径，不需要真实 Key、不产生费用：
 
 ```bash
-python3 ~/Documents/Obsidian/ai-engineering-mind/skills/media-video-studio/skills/media-voiceover/test_cosy.py
+python3 <skill_dir>/test_cosy.py
 ```
 
 它会额外断言「真实 `voice_state.json` 未被改动」——自测不许碰生产配置。

@@ -2,6 +2,7 @@
 name: skill-workflow-optimizer
 description: 优化已有 Skill 的内部流程，通过自反思分析瓶颈，将 AI 驱动的机械步骤封装为确定性工具脚本，降低耗时和 token 消耗。支持变更预览、用户验收、自动备份和版本回滚。当用户提到优化 skill、加速 skill、减少 token、提升 skill 确定性、skill 太慢、skill 重构时触发。
 enabled_at: 1792401280570
+agent_created: true
 ---
 
 # Skill 工作流优化器

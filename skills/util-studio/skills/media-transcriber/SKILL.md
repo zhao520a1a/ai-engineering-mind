@@ -1,6 +1,7 @@
 ---
 name: media-transcriber
 description: 把小宇宙、喜马拉雅、小红书、抖音、B站的分享链接（或本地音视频文件）转成中文文字稿和字幕。当用户说「把这个链接转成文字」「转录这段播客/音频」「提取视频文案」「这期小宇宙讲了啥，给我文字稿」「生成字幕」「转文字稿」，或直接贴出上述平台的分享链接并想要文字内容时使用；即使用户没明说「转录」，只要意图是把音视频内容变成可读文本也应触发。完全免费、本地运行、无次数限制，优先保障小宇宙。
+agent_created: true
 ---
 
 # 多媒体链接转文字稿
@@ -13,10 +14,12 @@ description: 把小宇宙、喜马拉雅、小红书、抖音、B站的分享链
 
 - 两个引擎依赖互不兼容，各自一套 venv；`transcribe` 按 `--engine` 选解释器，默认 `.venv-funasr`。两者都已被 `.gitignore` 排除（192MB / 1.2GB），不进 git；换机器时按下方「重建环境」重建，脚本本身随仓库版本化。
 - 默认通路缺环境时自动退回 faster-whisper 并打印提示；**显式写了 `--engine` 就不擅自换**，直接报错。
+下文 `{skill_dir}` 指本技能所在目录（本 SKILL.md 的父目录，即插件内实体）的绝对路径；宿主不展开该占位符时用本文件实际位置代入，不写死任何用户目录。
+
 - 调用入口（本技能随 util-studio 插件维护，路径即插件内实体）：
 
 ```bash
-~/Documents/Obsidian/ai-engineering-mind/skills/util-studio/skills/media-transcriber/transcribe "<链接或本地文件>" [选项]
+{skill_dir}/transcribe "<链接或本地文件>" [选项]
 ```
 
 包装脚本已内置好 `PATH` 和 HF 镜像环境变量，直接跑即可。
@@ -24,7 +27,7 @@ description: 把小宇宙、喜马拉雅、小红书、抖音、B站的分享链
 ### 重建环境（换机 / venv 损坏时）
 
 ```bash
-cd ~/Documents/Obsidian/ai-engineering-mind/skills/util-studio/skills/media-transcriber
+cd {skill_dir}
 uv tool install yt-dlp                     # 若 ~/.local/bin/yt-dlp 不存在
 uv venv --python 3.11 --python-preference only-managed .venv-funasr   # 默认通路
 uv pip install --python .venv-funasr/bin/python funasr torch torchaudio
@@ -39,10 +42,10 @@ uv pip install --python .venv/bin/python faster-whisper
 
 ```bash
 # 基本：转一条链接，输出到指定目录
-~/Documents/Obsidian/ai-engineering-mind/skills/util-studio/skills/media-transcriber/transcribe "https://www.xiaoyuzhoufm.com/episode/xxxx" --out ~/Desktop/transcripts
+{skill_dir}/transcribe "https://www.xiaoyuzhoufm.com/episode/xxxx" --out ~/Desktop/transcripts
 
 # 退回老通路（多语言 / 不想装第二套环境）
-~/Documents/Obsidian/ai-engineering-mind/skills/util-studio/skills/media-transcriber/transcribe "<链接或本地文件>" --engine=whisper
+{skill_dir}/transcribe "<链接或本地文件>" --engine=whisper
 
 # 常用选项
 --engine funasr|whisper                   # 默认 funasr（中文带标点）
